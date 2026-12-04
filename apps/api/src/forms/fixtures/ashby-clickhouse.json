@@ -1,0 +1,266 @@
+{
+    "data": {
+        "jobPosting": {
+            "id": "0d26ad9b-ff73-49e3-80a0-5886b7bab172",
+            "applicationForm": {
+                "sections": [
+                    {
+                        "fieldEntries": [
+                            {
+                                "id": "5061f237-b120-401a-a8bb-3b54439d2551__systemfield_name",
+                                "field": {
+                                    "id": "53759e76-44dd-4e16-a54b-817eec22488b",
+                                    "path": "_systemfield_name",
+                                    "humanReadablePath": "Name",
+                                    "title": "Name",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "5061f237-b120-401a-a8bb-3b54439d2551__systemfield_email",
+                                "field": {
+                                    "id": "2e8a5771-a57b-432c-a7c0-ad41d7a36dd2",
+                                    "path": "_systemfield_email",
+                                    "humanReadablePath": "Email",
+                                    "title": "Email",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Email",
+                                    "__autoSerializationID": "EmailField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "5061f237-b120-401a-a8bb-3b54439d2551__systemfield_resume",
+                                "field": {
+                                    "id": "535bfb9b-f27f-40ee-b782-062c8d01c484",
+                                    "path": "_systemfield_resume",
+                                    "humanReadablePath": "Resume",
+                                    "title": "Resume",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "File",
+                                    "__autoSerializationID": "FileField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "5061f237-b120-401a-a8bb-3b54439d2551_3b20a0d7-46a0-4930-9aec-86c510789dc3",
+                                "field": {
+                                    "id": "99276394-d78e-4c8c-9a7d-1eb2cc3a8906",
+                                    "path": "3b20a0d7-46a0-4930-9aec-86c510789dc3",
+                                    "humanReadablePath": "",
+                                    "title": "LinkedIn profile, personal website, or GitHub URL",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": false
+                            },
+                            {
+                                "id": "5061f237-b120-401a-a8bb-3b54439d2551__systemfield_location",
+                                "field": {
+                                    "id": "cf48daac-27fc-4c84-8d55-ff7993bd9c65",
+                                    "path": "_systemfield_location",
+                                    "humanReadablePath": "Location",
+                                    "title": "Your Location",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Location",
+                                    "locationTypes": [
+                                        "Country",
+                                        "Region",
+                                        "City"
+                                    ],
+                                    "__autoSerializationID": "LocationField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "5061f237-b120-401a-a8bb-3b54439d2551_14773d4e-54ea-43e3-b7ac-c608cd43dbb2",
+                                "field": {
+                                    "id": "eea1e30e-ed22-4f80-b9f2-2beb4823b05e",
+                                    "path": "14773d4e-54ea-43e3-b7ac-c608cd43dbb2",
+                                    "humanReadablePath": "",
+                                    "title": "Do you require sponsorship by an employer for your right to work in your current location?",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Boolean",
+                                    "__autoSerializationID": "BooleanField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "5061f237-b120-401a-a8bb-3b54439d2551_d9ae29ff-0059-43b7-ad97-6926b9d91154",
+                                "field": {
+                                    "id": "06c699ff-be7a-42e5-8991-5ad4c71debf4",
+                                    "path": "d9ae29ff-0059-43b7-ad97-6926b9d91154",
+                                    "humanReadablePath": "",
+                                    "title": "By selecting Yes, I am consenting to the use of AI for evaluating my candidacy.",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Boolean",
+                                    "__autoSerializationID": "BooleanField"
+                                },
+                                "isRequired": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "surveyForms": [
+                {
+                    "sections": [
+                        {
+                            "fieldEntries": [
+                                {
+                                    "id": "7d840639-061e-46b8-9b9d-e2e25ee06018__systemfield_eeoc_gender",
+                                    "field": {
+                                        "id": "0411b8d2-d43f-4037-9c79-821fe0dad7d4",
+                                        "path": "_systemfield_eeoc_gender",
+                                        "humanReadablePath": "Gender",
+                                        "title": "Gender",
+                                        "isNullable": false,
+                                        "isPrivate": false,
+                                        "isDeactivated": false,
+                                        "isMany": false,
+                                        "metadata": {},
+                                        "type": "ValueSelect",
+                                        "selectableValues": [
+                                            {
+                                                "label": "Male",
+                                                "value": "male"
+                                            },
+                                            {
+                                                "label": "Female",
+                                                "value": "female"
+                                            },
+                                            {
+                                                "label": "Decline to self-identify",
+                                                "value": "decline_to_self_identify"
+                                            }
+                                        ],
+                                        "__autoSerializationID": "ValueSelectField"
+                                    },
+                                    "isRequired": false
+                                },
+                                {
+                                    "id": "7d840639-061e-46b8-9b9d-e2e25ee06018__systemfield_eeoc_race",
+                                    "field": {
+                                        "id": "e35851a3-9544-451a-895e-32907fa5e90d",
+                                        "path": "_systemfield_eeoc_race",
+                                        "humanReadablePath": "Race",
+                                        "title": "Race",
+                                        "isNullable": false,
+                                        "isPrivate": false,
+                                        "isDeactivated": false,
+                                        "isMany": false,
+                                        "metadata": {},
+                                        "type": "ValueSelect",
+                                        "selectableValues": [
+                                            {
+                                                "label": "Hispanic or Latino",
+                                                "value": "hispanic_or_latino"
+                                            },
+                                            {
+                                                "label": "White (Not Hispanic or Latino)",
+                                                "value": "white"
+                                            },
+                                            {
+                                                "label": "Black or African American (Not Hispanic or Latino)",
+                                                "value": "black_or_african_american"
+                                            },
+                                            {
+                                                "label": "Native Hawaiian or Other Pacific Islander (Not Hispanic or Latino)",
+                                                "value": "native_hawaiian_or_other_pacific_islander"
+                                            },
+                                            {
+                                                "label": "Asian (Not Hispanic or Latino)",
+                                                "value": "asian"
+                                            },
+                                            {
+                                                "label": "American Indian or Alaska Native (Not Hispanic or Latino)",
+                                                "value": "american_indian_or_alaska_native"
+                                            },
+                                            {
+                                                "label": "Two or More Races (Not Hispanic or Latino)",
+                                                "value": "two_or_more_races"
+                                            },
+                                            {
+                                                "label": "Decline to self-identify",
+                                                "value": "decline_to_self_identify"
+                                            }
+                                        ],
+                                        "__autoSerializationID": "ValueSelectField"
+                                    },
+                                    "isRequired": false
+                                }
+                            ]
+                        },
+                        {
+                            "fieldEntries": [
+                                {
+                                    "id": "7d840639-061e-46b8-9b9d-e2e25ee06018__systemfield_eeoc_veteran_status",
+                                    "field": {
+                                        "id": "2bcd1198-aa2c-476f-b1e4-f6085069971f",
+                                        "path": "_systemfield_eeoc_veteran_status",
+                                        "humanReadablePath": "Veteran Status",
+                                        "title": "Veteran Status",
+                                        "isNullable": false,
+                                        "isPrivate": false,
+                                        "isDeactivated": false,
+                                        "isMany": false,
+                                        "metadata": {},
+                                        "type": "ValueSelect",
+                                        "selectableValues": [
+                                            {
+                                                "label": "I identify as one or more of the classifications of protected veteran listed above",
+                                                "value": "protected_veteran"
+                                            },
+                                            {
+                                                "label": "I am not a protected veteran",
+                                                "value": "non_protected_veteran"
+                                            },
+                                            {
+                                                "label": "I decline to self-identify for protected veteran status",
+                                                "value": "decline_to_self_identify"
+                                            }
+                                        ],
+                                        "__autoSerializationID": "ValueSelectField"
+                                    },
+                                    "isRequired": false
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    }
+}

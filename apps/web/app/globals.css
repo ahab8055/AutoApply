@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+/* Design tokens: light/dark via prefers-color-scheme; exposed as Tailwind colors (bg-card, text-muted, border-line, …) */
+:root {
+  --bg: #f6f7f9; --fg: #0f172a; --muted: #64748b; --card: #fff; --line: #e2e8f0; --hover: #f1f5f9;
+  --accent: #2563eb; --accent-hover: #1d4ed8; --accent-soft: #dbeafe; --on-accent: #fff; --error: #b91c1c;
+  --ok: #15803d; --ok-soft: #dcfce7; --warn: #b45309; --warn-soft: #fef3c7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0d12; --fg: #e5e7eb; --muted: #94a3b8; --card: #141821; --line: #262c38; --hover: #1b2130;
+    --accent: #60a5fa; --accent-hover: #93c5fd; --accent-soft: #1e3a5f; --on-accent: #0b0d12; --error: #f87171;
+    --ok: #4ade80; --ok-soft: #14321f; --warn: #fbbf24; --warn-soft: #3a2a0c;
+  }
+}
+@theme inline {
+  --color-bg: var(--bg); --color-fg: var(--fg); --color-muted: var(--muted); --color-card: var(--card);
+  --color-line: var(--line); --color-hover: var(--hover); --color-accent: var(--accent); --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft); --color-on-accent: var(--on-accent); --color-error: var(--error);
+  --color-ok: var(--ok); --color-ok-soft: var(--ok-soft); --color-warn: var(--warn); --color-warn-soft: var(--warn-soft);
+}
+
+/* Preflight strips browser defaults the pages rely on; restore them */
+@layer base {
+  body { @apply bg-bg text-fg text-[15px] leading-relaxed antialiased; }
+  h1 { @apply mt-7 mb-1 text-[26px] font-bold tracking-tight; }
+  h2 { @apply mb-3 text-lg font-semibold tracking-tight; }
+  h3 { @apply mt-4 mb-2 font-semibold; }
+  p { @apply my-3; }
+  ul { @apply my-2 list-disc pl-6; }
+  ol { @apply my-2 list-decimal pl-6; }
+  a { @apply text-accent underline underline-offset-2 hover:text-accent-hover; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+  label { @apply mt-3 block text-sm font-medium; }
+  input, textarea, select { @apply mt-1 w-full rounded-md border border-line bg-card px-2.5 py-2 transition focus:border-accent focus:ring-3 focus:ring-accent-soft focus:outline-none; }
+  textarea { @apply min-h-20 resize-y; }
+  button { @apply mt-4 cursor-pointer rounded-md border border-transparent bg-accent px-3.5 py-2 text-sm font-medium text-on-accent transition hover:enabled:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50; }
+  table { @apply w-full border-collapse text-sm; }
+  th { @apply text-xs font-semibold tracking-wide text-muted uppercase; }
+  th, td { @apply border-b border-line px-2 py-2.5 text-left align-top; }
+  tbody tr { @apply hover:bg-hover; }
+  td button { @apply mt-0 px-2.5 py-1 text-[13px]; }
+  td a { @apply font-medium; }
+  main { @apply mx-auto max-w-[880px] px-5 pb-12; }
+  header { @apply flex items-center justify-between gap-3; }
+  header button { @apply mt-0; }
+  nav { @apply sticky top-0 z-10 -mx-5 flex flex-wrap items-center gap-1 border-b border-line bg-bg/85 px-5 py-2.5 backdrop-blur; }
+  nav a { @apply rounded-md px-2.5 py-1.5 text-sm text-muted no-underline hover:bg-hover hover:text-fg; }
+  nav a[aria-current='page'] { @apply bg-accent-soft font-semibold text-accent; }
+  nav button { @apply mt-0 ml-auto; }
+}
+
+/* Shared component classes used across pages */
+@layer components {
+  main.wide { @apply max-w-[1200px]; }
+  .card { @apply mt-4 rounded-xl border border-line bg-card px-5.5 py-5 shadow-sm; }
+  button.secondary { @apply border-line bg-card text-fg hover:enabled:bg-hover; }
+  .muted { @apply text-muted; }
+  .error { @apply text-error; }
+  .badge { @apply inline-block rounded-full bg-hover px-2 text-xs leading-relaxed font-medium whitespace-nowrap text-muted; }
+  .badge.ok { @apply bg-ok-soft text-ok; }
+  .badge.warn { @apply bg-warn-soft text-warn; }
+  .grid { @apply grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-4; }
+  .row { @apply flex flex-wrap items-center gap-x-3 gap-y-2; }
+  .row button { @apply mt-0; }
+  .item { @apply mt-3 rounded-lg border border-dashed border-line p-3; }
+  .check { @apply flex items-center gap-2 font-normal; }
+  .check input { @apply m-0 w-auto; }
+  .desc { @apply max-h-[400px] overflow-auto whitespace-pre-wrap; }
+  .tiles { @apply grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-3; }
+  .tile { @apply rounded-lg border border-line p-3.5 text-[13px] text-muted; }
+  .tile b { @apply block text-[28px] tracking-tight text-fg; }
+  .review-item { @apply mt-3 border-t border-line pt-3; }
+  .resume h1 { @apply m-0; }
+  .resume h2 { @apply mt-4 mb-1 border-b border-line text-base; }
+  .resume p, .resume ul { @apply my-1; }
+}
+
+@media print {
+  .no-print, nav { display: none; }
+  body { background: #fff; color: #000; }
+  main { padding: 0; max-width: none; }
+  .resume { border: 0; padding: 0; margin: 0; background: #fff; box-shadow: none; }
+  .resume .muted { color: #444; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

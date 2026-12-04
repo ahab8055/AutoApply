@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.next/
+.env
+*.log
+storage/
+.turbo/
+coverage/
+.DS_Store
+*.tsbuildinfo
+graphify-out/
+# third-party local Claude skills (own licenses), personal Claude settings
+.claude/skills/
+.claude/settings.local.json

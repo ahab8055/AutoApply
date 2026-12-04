@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  body { font: 13px system-ui, sans-serif; width: 300px; margin: 12px; }
+  button { width: 100%; padding: 8px; margin: 4px 0; cursor: pointer; }
+  p { margin: 6px 0; }
+  .muted { color: #666; }
+  details { border: 1px solid #ddd; border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; }
+  summary { font-weight: 600; cursor: pointer; }
+  label { display: block; margin: 6px 0 2px; }
+  input[type='text'], select { width: 100%; padding: 5px; box-sizing: border-box; }
+  fieldset { border: 0; padding: 0; margin: 6px 0 0; }
+  legend { padding: 0; margin-bottom: 2px; }
+  fieldset label { display: inline-block; margin: 0 8px 2px 0; }
+</style>
+<p><strong>AutoApply</strong></p>
+<details id="search-box" open>
+  <summary>Search jobs</summary>
+  <form id="search">
+    <label for="keywords">Keywords</label>
+    <input id="keywords" name="keywords" type="text" placeholder="Backend Engineer OR Node.js" />
+    <label for="location">Location (LinkedIn, Indeed)</label>
+    <input id="location" name="location" type="text" placeholder="Pakistan" />
+    <label for="posted">Date posted</label>
+    <select id="posted" name="posted">
+      <option value="">Any time</option>
+      <option value="1">Past 24 hours</option>
+      <option value="3">Past 3 days</option>
+      <option value="7">Past week</option>
+      <option value="14">Past 2 weeks</option>
+    </select>
+    <fieldset>
+      <legend>Work mode</legend>
+      <label><input type="checkbox" name="workModes" value="remote" /> Remote</label>
+      <label><input type="checkbox" name="workModes" value="hybrid" /> Hybrid</label>
+      <label><input type="checkbox" name="workModes" value="onsite" /> On-site</label>
+    </fieldset>
+    <fieldset>
+      <legend>Experience</legend>
+      <label><input type="checkbox" name="seniority" value="internship" /> Internship</label>
+      <label><input type="checkbox" name="seniority" value="entry" /> Entry</label>
+      <label><input type="checkbox" name="seniority" value="associate" /> Associate</label>
+      <label><input type="checkbox" name="seniority" value="mid-senior" /> Mid-senior</label>
+      <label><input type="checkbox" name="seniority" value="director" /> Director</label>
+      <label><input type="checkbox" name="seniority" value="executive" /> Executive</label>
+    </fieldset>
+    <fieldset>
+      <legend>Job type</legend>
+      <label><input type="checkbox" name="jobTypes" value="full_time" /> Full-time</label>
+      <label><input type="checkbox" name="jobTypes" value="part_time" /> Part-time</label>
+      <label><input type="checkbox" name="jobTypes" value="contract" /> Contract</label>
+      <label><input type="checkbox" name="jobTypes" value="freelance" /> Freelance</label>
+    </fieldset>
+    <fieldset>
+      <legend>Open on</legend>
+      <label><input type="checkbox" name="sites" value="linkedin" /> LinkedIn</label>
+      <label><input type="checkbox" name="sites" value="indeed" /> Indeed</label>
+      <label><input type="checkbox" name="sites" value="careerhound" /> CareerHound</label>
+      <label><input type="checkbox" name="sites" value="yc" /> YC (Work at a Startup)</label>
+    </fieldset>
+    <button type="submit">Search</button>
+  </form>
+</details>
+<p id="status" class="muted" role="status">…</p>
+<button id="send">Send jobs on this page</button>
+<button id="toggle"></button>
+<button id="opts" class="muted">Settings</button>
+<script src="search.js"></script>
+<script src="popup.js"></script>

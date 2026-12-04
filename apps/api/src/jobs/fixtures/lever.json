@@ -1,0 +1,80 @@
+[
+ {
+  "additionalPlain": "Please note that you will never be asked to submit a payment or share financial information to participate in our interview process. If you suspect that you've been contacted by a scammer, we recommend you cease all communication with the individual and consider reporting them to the relevant author",
+  "additional": "<div><em>Please note that you will never be asked to submit a payment or share financial information to participate in our interview process. If you suspect that you've been contacted by a scammer, we recommend you cease all communication with the individual and consider reporting them to the releva",
+  "categories": {
+   "commitment": "Scholarship",
+   "location": "North America",
+   "team": "Business Development",
+   "allLocations": [
+    "North America"
+   ]
+  },
+  "createdAt": 1750119374985,
+  "descriptionPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, power decisions on the battlefield, locate missing children, and more.\n \nApplications for the January 2027 cohort are open now through December 11, 2026. \n \nThe Program\n \nIn the 20th century, America pioneered mass production. We built the Arsenal of Democracy and won",
+  "description": "<div><strong style=\"font-size: 18px;\">A World-Changing Company</strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, power decisions on the battlefield, locate missing children, and more.</div>\n<div>&nbsp;</div>\n<h3><strong>Applications for the January 2027 cohort are open now through December 11, 2026. </stro",
+  "id": "0ccbe620-a3ef-41d1-a5c4-68e56b3c91d0",
+  "lists": [
+   {
+    "text": "What We’re Looking For",
+    "content": "<div>We want builders: people who are hungry to learn whatever it takes to succeed and aren't afraid to roll up their sleeves and make it happen.<br><br>You might be that kind of person if you've taught yourself, or been the local go-to, in one or more of these areas:\n\n<li>Software, data, or automation</li>\n<li>General-purpose programming languages such as Python, C/C++, C# / .NET, Rust, Go, Java,"
+   },
+   {
+    "text": "What We Value",
+    "content": "<div>Show us where you've flexed that builder's mindset. That could look like:\n\n<li>Formal study in computer science, electrical/mechanical/control systems engineering, physics, applied math, data science, mechatronics, robotics, or a related field</li>\n<li>Experience solving real problems in settings such as a factory floor, a warehouse or logistics hub, a hospital or clinic, a construction site,"
+   },
+   {
+    "text": "What We Require",
+    "content": "<div>\n\n<li>2+ years of hands-on work experience in a technical setting or engaging in on-the-job technical processes</li>\n<li>Backgrounds in computer science, data science, physics, and engineering domains are preferred, though no formal degree is required.</li>\n\n</div>"
+   }
+  ],
+  "text": "American Tech Fellowship",
+  "country": "US",
+  "workplaceType": "remote",
+  "openingPlain": "",
+  "hostedUrl": "https://jobs.lever.co/palantir/0ccbe620-a3ef-41d1-a5c4-68e56b3c91d0",
+  "applyUrl": "https://jobs.lever.co/palantir/0ccbe620-a3ef-41d1-a5c4-68e56b3c91d0/apply",
+  "salaryRange": {
+   "currency": "USD",
+   "interval": "per-year-salary",
+   "min": 120000,
+   "max": 180000
+  }
+ },
+ {
+  "additionalPlain": "Life at Palantir\n \nWe want every Palantirian to achieve their best outcomes, that’s why we celebrate individuals’ strengths, skills, and interests, from your first interview to your longterm growth, rather than rely on traditional career ladders. Paying attention to the needs of our community enable",
+  "additional": "<div><strong><span style=\"font-size: 18px;\">Life at Palantir</span></strong></div>\n<div>&nbsp;</div>\n<div>We want every Palantirian to achieve their best outcomes, that’s why we celebrate individuals’ strengths, skills, and interests, from your first interview to your longterm growth, rather than re",
+  "categories": {
+   "commitment": "Full-time",
+   "location": "London, United Kingdom",
+   "team": "Administrative",
+   "allLocations": [
+    "London, United Kingdom"
+   ]
+  },
+  "createdAt": 1711403416463,
+  "descriptionPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.\n\n\nThe Role\n \nOur team of Administrative Business Partners does more than just support our leaders: we're the backbone of the busiest people at Palantir. We build positive relationships with the peop",
+  "description": "<div><strong><span style=\"font-size: 18px;\">A World-Changing Company</span></strong></div>\n<div>&nbsp;</div>\n<div>Palantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more.</div><div><br></div><div><strong style=\"font-size: 18px;\">The Role</strong></div>\n<div>&nbsp;</div>\n<div>Our te",
+  "id": "ac978161-6f46-4f6b-ad9e-a258e642751c",
+  "lists": [
+   {
+    "text": "Administrative Business Partner (Foundry)",
+    "content": "\n<li>Provide administrative support to a portfolio of individuals/teams across the business.</li>\n<li>Handle sophisticated calendars in a fast-paced environment, and prioritize commitments to enhance time and productivity.</li>\n<li>Book travel arrangements (domestic and international).</li>\n<li>Track and process expense reports.</li>\n<li>Help plan, support, and complete office events and external "
+   },
+   {
+    "text": "What We Value",
+    "content": "\n<li>Ability to adjust quickly, anticipate needs, and implement autonomously, with strong attention to detail.</li>\n<li>Ability to interact with a wide range of teams internally and externally with thoughtfulness and tact.</li>\n<li>High level of integrity, confidentiality, and discretion in both internal and external interactions.</li>\n"
+   },
+   {
+    "text": "What We Require",
+    "content": "\n<li>At least three years of previous administrative or personal support experience, preferably in a fast-paced environment.</li>\n<li>Excellent digital literacy, including proficiency with Microsoft products (Outlook, Excel, Word, PowerPoint, etc.).</li>\n<li>Experience with scheduling sophisticated international and domestic travel itineraries.</li>\n<li>Familiarity with travel booking and expense "
+   }
+  ],
+  "text": "Administrative Business Partner",
+  "country": "GB",
+  "workplaceType": "onsite",
+  "openingPlain": "A World-Changing Company\n \nPalantir builds the world’s leading software for data-driven decisions and operations. By bringing the right data to the people who need it, our platforms empower our partners to develop lifesaving drugs, forecast supply chain disruptions, locate missing children, and more",
+  "hostedUrl": "https://jobs.lever.co/palantir/ac978161-6f46-4f6b-ad9e-a258e642751c",
+  "applyUrl": "https://jobs.lever.co/palantir/ac978161-6f46-4f6b-ad9e-a258e642751c/apply"
+ }
+]

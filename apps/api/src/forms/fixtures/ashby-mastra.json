@@ -1,0 +1,118 @@
+{
+    "data": {
+        "jobPosting": {
+            "id": "531a3fe8-556f-4b83-bee7-20374f67f980",
+            "applicationForm": {
+                "sections": [
+                    {
+                        "fieldEntries": [
+                            {
+                                "id": "8b82e68e-4d9f-4b58-be34-f541fbeff700__systemfield_name",
+                                "field": {
+                                    "id": "7e8d735b-5778-4dd4-a2d4-5ac49048142d",
+                                    "path": "_systemfield_name",
+                                    "humanReadablePath": "Name",
+                                    "title": "Name",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "8b82e68e-4d9f-4b58-be34-f541fbeff700__systemfield_email",
+                                "field": {
+                                    "id": "479d0900-5c76-475b-8521-125e61194c28",
+                                    "path": "_systemfield_email",
+                                    "humanReadablePath": "Email",
+                                    "title": "Email",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Email",
+                                    "__autoSerializationID": "EmailField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "8b82e68e-4d9f-4b58-be34-f541fbeff700__systemfield_resume",
+                                "field": {
+                                    "id": "769cf86c-b816-467d-91ce-63d02368f075",
+                                    "path": "_systemfield_resume",
+                                    "humanReadablePath": "Resume",
+                                    "title": "Resume",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "File",
+                                    "__autoSerializationID": "FileField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "8b82e68e-4d9f-4b58-be34-f541fbeff700_5243fd08-ef4c-4a14-88f3-fc735ebe1bdc",
+                                "field": {
+                                    "id": "ed10a1c2-9e7f-4242-87d0-921b347c54cc",
+                                    "path": "5243fd08-ef4c-4a14-88f3-fc735ebe1bdc",
+                                    "humanReadablePath": "",
+                                    "title": "Github Profile",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Url",
+                                    "__autoSerializationID": "UrlField"
+                                },
+                                "isRequired": false
+                            },
+                            {
+                                "id": "8b82e68e-4d9f-4b58-be34-f541fbeff700_528fbcb2-02c4-4a29-b9a3-2800884ce99a",
+                                "field": {
+                                    "id": "b423a389-578e-4b31-95b4-c9649e2cb1a7",
+                                    "path": "528fbcb2-02c4-4a29-b9a3-2800884ce99a",
+                                    "humanReadablePath": "",
+                                    "title": "Linkedin",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Url",
+                                    "__autoSerializationID": "UrlField"
+                                },
+                                "isRequired": false
+                            },
+                            {
+                                "id": "8b82e68e-4d9f-4b58-be34-f541fbeff700_e38c7eb6-3ea0-43a4-844c-5a35e328716f",
+                                "field": {
+                                    "id": "929225ac-ffee-4ad9-8233-992d5db11989",
+                                    "path": "e38c7eb6-3ea0-43a4-844c-5a35e328716f",
+                                    "humanReadablePath": "",
+                                    "title": "What have you built with AI agents?",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "LongText",
+                                    "__autoSerializationID": "LongTextField"
+                                },
+                                "isRequired": false
+                            }
+                        ]
+                    }
+                ]
+            },
+            "surveyForms": []
+        }
+    }
+}

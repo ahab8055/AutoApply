@@ -1,0 +1,101 @@
+{
+    "data": {
+        "jobPosting": {
+            "id": "3fc8b8ff-2b9d-44b1-b4a1-13d358ea70f5",
+            "applicationForm": {
+                "sections": [
+                    {
+                        "fieldEntries": [
+                            {
+                                "id": "20b8e9ac-3f11-49cb-be08-b6ad7e36b44c__systemfield_name",
+                                "field": {
+                                    "id": "e43f3ea0-5aa5-48e9-82f7-a7ee10ea6793",
+                                    "path": "_systemfield_name",
+                                    "humanReadablePath": "Name",
+                                    "title": "Name",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "20b8e9ac-3f11-49cb-be08-b6ad7e36b44c__systemfield_email",
+                                "field": {
+                                    "id": "e63673d7-5a27-460a-888d-78c718d01205",
+                                    "path": "_systemfield_email",
+                                    "humanReadablePath": "Email",
+                                    "title": "Email",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Email",
+                                    "__autoSerializationID": "EmailField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "20b8e9ac-3f11-49cb-be08-b6ad7e36b44c__systemfield_resume",
+                                "field": {
+                                    "id": "2d01d0f3-0d68-46e5-82fd-c7051e7ffed9",
+                                    "path": "_systemfield_resume",
+                                    "humanReadablePath": "Resume",
+                                    "title": "Resume",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "File",
+                                    "__autoSerializationID": "FileField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "20b8e9ac-3f11-49cb-be08-b6ad7e36b44c_8fc3f7e8-242f-48f7-af26-18ef68f28dc4",
+                                "field": {
+                                    "id": "3050b431-0d69-4899-b00c-9796dd852acc",
+                                    "path": "8fc3f7e8-242f-48f7-af26-18ef68f28dc4",
+                                    "humanReadablePath": "",
+                                    "title": "Phone",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Phone",
+                                    "__autoSerializationID": "PhoneField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "20b8e9ac-3f11-49cb-be08-b6ad7e36b44c_14b9b052-684e-4222-a716-3e6033a39e83",
+                                "field": {
+                                    "id": "1823f3b1-dbaa-46e6-a2ab-837ab5331fe0",
+                                    "path": "14b9b052-684e-4222-a716-3e6033a39e83",
+                                    "humanReadablePath": "",
+                                    "title": "LinkedIn",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Url",
+                                    "__autoSerializationID": "UrlField"
+                                },
+                                "isRequired": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "surveyForms": []
+        }
+    }
+}

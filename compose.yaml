@@ -1,0 +1,46 @@
+# Worker is NOT here: it runs on the host for a headed Playwright browser (ADR 0001).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: autoapply
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: autoapply
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U autoapply -d autoapply"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: { context: ., target: api }
+    environment:
+      DATABASE_URL: postgres://autoapply:${POSTGRES_PASSWORD}@db:5432/autoapply
+      API_HOST: 0.0.0.0
+      API_PORT: 3001
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      STORAGE_DIR: /repo/storage
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      MATCH_MODEL: ${MATCH_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # ollama/* models: Ollama runs on the Mac host (Docker on macOS has no GPU), ADR 0019
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434/v1}
+    volumes: [storage:/repo/storage]
+    ports: ["127.0.0.1:3001:3001"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build: { context: ., target: web, args: { API_URL: "http://api:3001" } }
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  storage:

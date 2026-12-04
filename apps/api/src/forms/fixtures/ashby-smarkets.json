@@ -1,0 +1,267 @@
+{
+    "data": {
+        "jobPosting": {
+            "id": "aaaf901f-77c0-4b35-9240-ed4cfa668ba9",
+            "applicationForm": {
+                "sections": [
+                    {
+                        "fieldEntries": [
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57__systemfield_name",
+                                "field": {
+                                    "id": "31e42a7a-b384-4d70-a33e-a36fa1bce3f9",
+                                    "path": "_systemfield_name",
+                                    "humanReadablePath": "Name",
+                                    "title": "Full Name",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57__systemfield_email",
+                                "field": {
+                                    "id": "40237f38-a1c1-4d1a-94df-7fb58f88ac29",
+                                    "path": "_systemfield_email",
+                                    "humanReadablePath": "Email",
+                                    "title": "Email",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Email",
+                                    "__autoSerializationID": "EmailField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57__systemfield_resume",
+                                "field": {
+                                    "id": "a80733e6-c58c-4f6b-ad66-2eeb5f6d26f1",
+                                    "path": "_systemfield_resume",
+                                    "humanReadablePath": "Resume",
+                                    "title": "Resume",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "File",
+                                    "__autoSerializationID": "FileField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57_phone",
+                                "field": {
+                                    "id": "c881f92e-652e-4691-a0bd-2cdcf9482650",
+                                    "path": "phone",
+                                    "humanReadablePath": "Phone",
+                                    "title": "Phone",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57_question_47778747",
+                                "field": {
+                                    "id": "a1c9240e-a42b-49da-8795-c2485f3ef4ff",
+                                    "path": "question_47778747",
+                                    "humanReadablePath": "LinkedIn Profile",
+                                    "title": "LinkedIn Profile",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": false
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57_question_47778748",
+                                "field": {
+                                    "id": "5beb7b11-febc-4424-8a22-eaf92ac5b352",
+                                    "path": "question_47778748",
+                                    "humanReadablePath": "Website",
+                                    "title": "Website",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": false
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57_question_47778749",
+                                "field": {
+                                    "id": "1a3c388f-955e-40fb-aa52-a4e610dcd32f",
+                                    "path": "question_47778749",
+                                    "humanReadablePath": "What are your salary expectations? ",
+                                    "title": "What are your Salary expectations? ",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57_77e40ba2-3e9c-4b5a-918a-02287ba1e37a",
+                                "field": {
+                                    "id": "a3aa8fe8-e222-489d-a2a1-730a2d4ee601",
+                                    "path": "77e40ba2-3e9c-4b5a-918a-02287ba1e37a",
+                                    "humanReadablePath": "",
+                                    "title": "Current Location?\u00a0",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57_question_47778750",
+                                "field": {
+                                    "id": "7bcf3754-7c44-4dac-81ec-44399c6aafc9",
+                                    "path": "question_47778750",
+                                    "humanReadablePath": "What is your RTW in the UK? ",
+                                    "title": "What is your RTW in the UK? ",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57_question_47778751",
+                                "field": {
+                                    "id": "fc9357cc-d256-4ee3-b185-30bec5f5eae0",
+                                    "path": "question_47778751",
+                                    "humanReadablePath": "We require you to be in the office 3 times a week for this role, are you happy with this arrangement? ",
+                                    "title": "We require you to be in the office 3 times a week for this role, are you happy with this arrangement? ",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "Boolean",
+                                    "__autoSerializationID": "BooleanField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57_question_47778752[]",
+                                "field": {
+                                    "id": "bf64df7b-54b3-4ac3-9820-419adf2b9d4b",
+                                    "path": "question_47778752[]",
+                                    "humanReadablePath": "Where did you hear about this role? ",
+                                    "title": "Where did you hear about this role? ",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "MultiValueSelect",
+                                    "selectableValues": [
+                                        {
+                                            "label": "Careers page",
+                                            "value": "245006287"
+                                        },
+                                        {
+                                            "label": "LinkedIn",
+                                            "value": "245006288"
+                                        },
+                                        {
+                                            "label": "Indeed",
+                                            "value": "245006289"
+                                        },
+                                        {
+                                            "label": "Hacker News",
+                                            "value": "245006290"
+                                        },
+                                        {
+                                            "label": "Customer",
+                                            "value": "245006291"
+                                        },
+                                        {
+                                            "label": "A friend",
+                                            "value": "245006292"
+                                        },
+                                        {
+                                            "label": "Other",
+                                            "value": "245006293"
+                                        }
+                                    ],
+                                    "__autoSerializationID": "MultiValueSelectField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57_question_48543567",
+                                "field": {
+                                    "id": "0740e0ad-7b72-458b-84c1-96e9c811e2bc",
+                                    "path": "question_48543567",
+                                    "humanReadablePath": "How many years of experience do you have working with Python or Rust?",
+                                    "title": "How many years of experience do you have working with Python or Rust?",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "String",
+                                    "__autoSerializationID": "StringField"
+                                },
+                                "isRequired": true
+                            },
+                            {
+                                "id": "a8ca58d4-727b-4e6d-a80b-dcb3c338bf57_03525b0a-6d6e-49c7-8063-cf0dddf0d4cb",
+                                "field": {
+                                    "id": "3b69324c-989b-468b-b31e-324f826a5c32",
+                                    "path": "03525b0a-6d6e-49c7-8063-cf0dddf0d4cb",
+                                    "humanReadablePath": "",
+                                    "title": "Please share with us why you're excited about this role at Smarkets?",
+                                    "isNullable": false,
+                                    "isPrivate": false,
+                                    "isDeactivated": false,
+                                    "isMany": false,
+                                    "metadata": {},
+                                    "type": "LongText",
+                                    "__autoSerializationID": "LongTextField"
+                                },
+                                "isRequired": true
+                            }
+                        ]
+                    }
+                ]
+            },
+            "surveyForms": []
+        }
+    }
+}

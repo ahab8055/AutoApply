@@ -1,0 +1,514 @@
+{
+ "id": 5405811008,
+ "title": "Staff Full Stack Engineer",
+ "absolute_url": "https://job-boards.greenhouse.io/mattermost/jobs/5405811008",
+ "questions": [
+  {
+   "description": null,
+   "label": "First Name",
+   "required": true,
+   "fields": [
+    {
+     "name": "first_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Last Name",
+   "required": true,
+   "fields": [
+    {
+     "name": "last_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Preferred First Name",
+   "required": false,
+   "fields": [
+    {
+     "name": "preferred_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Email",
+   "required": true,
+   "fields": [
+    {
+     "name": "email",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Phone",
+   "required": true,
+   "fields": [
+    {
+     "name": "phone",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Resume/CV",
+   "required": true,
+   "fields": [
+    {
+     "name": "resume",
+     "type": "input_file",
+     "values": []
+    },
+    {
+     "name": "resume_text",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Cover Letter",
+   "required": false,
+   "fields": [
+    {
+     "name": "cover_letter",
+     "type": "input_file",
+     "values": []
+    },
+    {
+     "name": "cover_letter_text",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "What is your legal name?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18482342008",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "LinkedIn Profile",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18482343008",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Github Profile",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18482344008",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "How did you hear about Mattermost?",
+   "required": false,
+   "fields": [
+    {
+     "name": "question_18482345008",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "How many years of professional full-stack experience?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18482346008",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "0-2 years",
+       "value": 44193703008
+      },
+      {
+       "label": "3-4 years",
+       "value": 44193704008
+      },
+      {
+       "label": "5-7 years",
+       "value": 44193705008
+      },
+      {
+       "label": "8+ years",
+       "value": 44193706008
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Have you directly mentored or leveled up Senior engineers \u2014 not just junior or mid-level? Give a specific example.",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18483024008",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Which of the following languages and frameworks do you have professional, production experience with? (Select all that apply)",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18482347008[]",
+     "type": "multi_value_multi_select",
+     "values": [
+      {
+       "label": "Go",
+       "value": 44193707008
+      },
+      {
+       "label": "Java",
+       "value": 44193708008
+      },
+      {
+       "label": "C# / .NET",
+       "value": 44193709008
+      },
+      {
+       "label": "Python",
+       "value": 44193710008
+      },
+      {
+       "label": "C++",
+       "value": 44193711008
+      },
+      {
+       "label": "TypeScript",
+       "value": 44193712008
+      },
+      {
+       "label": "JavaScript",
+       "value": 44193713008
+      },
+      {
+       "label": "React",
+       "value": 44193714008
+      },
+      {
+       "label": "React Native",
+       "value": 44193715008
+      },
+      {
+       "label": "Node.js",
+       "value": 44193716008
+      },
+      {
+       "label": "PostgreSQL",
+       "value": 44193717008
+      },
+      {
+       "label": "Other (free text)",
+       "value": 44193718008
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "If you don't have Go or React production experience, briefly describe the comparable backend and frontend stack you've worked in at scale",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18483025008",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Describe how you've shaped or influenced the way your broader engineering team uses AI coding agents \u2014 not just your own personal workflow.",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18482348008",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Are you legally authorized to work in the United States?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18482349008",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Yes",
+       "value": 1
+      },
+      {
+       "label": "No",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Will you now, or in the future, require sponsorship (i.e. H-1B visa, EAD, etc.) to legally work in the United States?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18482350008",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Yes",
+       "value": 1
+      },
+      {
+       "label": "No",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "<p><!--StartFragment--><em>For more information visit <a class=\"underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current\" href=\"https://www.state.gov/securityclearances\">Security Clearances - United States Department of State</a></em><!--EndFragment--></p>",
+   "label": "What is your current U.S. Government security clearance status?\n",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18482351008",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Active TS/SCI",
+       "value": 44193719008
+      },
+      {
+       "label": "Active Secret",
+       "value": 44193720008
+      },
+      {
+       "label": "Active Confidential",
+       "value": 44193721008
+      },
+      {
+       "label": "Eligible but no active clearance",
+       "value": 44193722008
+      },
+      {
+       "label": "No clearance / Ineligible",
+       "value": 44193723008
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "<p><!--StartFragment--><em>For more information on export control eligibility, please visit the Bureau of Industry and Security at&nbsp;<a class=\"underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current\" href=\"https://www.bis.doc.gov/\">www.bis.doc.gov</a>&nbsp;and the Directorate of Defense Trade Controls at&nbsp;<a class=\"underline underline underline-offset-2 decoration-1 decoration-current/40 hover:decoration-current focus:decoration-current\" href=\"https://www.pmddtc.state.gov/\">www.pmddtc.state.gov</a></em><!--EndFragment--></p>",
+   "label": "Are you eligible to access export-controlled information as required by U.S. export control laws (EAR/ITAR)?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18482352008",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Yes",
+       "value": 1
+      },
+      {
+       "label": "No",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "location_questions": [
+  {
+   "description": null,
+   "label": "Longitude",
+   "required": true,
+   "fields": [
+    {
+     "name": "longitude",
+     "type": "input_hidden",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Latitude",
+   "required": true,
+   "fields": [
+    {
+     "name": "latitude",
+     "type": "input_hidden",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Location",
+   "required": true,
+   "fields": [
+    {
+     "name": "location",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  }
+ ],
+ "compliance": [
+  {
+   "type": "eeoc",
+   "questions": [
+    {
+     "required": false,
+     "label": "VeteranStatus",
+     "fields": [
+      {
+       "name": "veteran_status",
+       "type": "multi_value_single_select",
+       "values": [
+        {
+         "label": "I don't wish to answer",
+         "value": "3"
+        },
+        {
+         "label": "I identify as one or more of the classifications of a protected veteran",
+         "value": "2"
+        },
+        {
+         "label": "I am not a protected veteran",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "eeoc",
+   "questions": [
+    {
+     "required": false,
+     "label": "Race",
+     "fields": [
+      {
+       "name": "race",
+       "type": "multi_value_single_select",
+       "values": [
+        {
+         "label": "Decline To Self Identify",
+         "value": "8"
+        },
+        {
+         "label": "Two or More Races",
+         "value": "7"
+        },
+        {
+         "label": "Native Hawaiian or Other Pacific Islander",
+         "value": "6"
+        },
+        {
+         "label": "White",
+         "value": "5"
+        },
+        {
+         "label": "Hispanic or Latino",
+         "value": "4"
+        },
+        {
+         "label": "Black or African American",
+         "value": "3"
+        },
+        {
+         "label": "Asian",
+         "value": "2"
+        },
+        {
+         "label": "American Indian or Alaskan Native",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "required": false,
+     "label": "Gender",
+     "fields": [
+      {
+       "name": "gender",
+       "type": "multi_value_single_select",
+       "values": [
+        {
+         "label": "Decline To Self Identify",
+         "value": "3"
+        },
+        {
+         "label": "Female",
+         "value": "2"
+        },
+        {
+         "label": "Male",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "demographic_questions": null
+}

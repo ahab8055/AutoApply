@@ -1,0 +1,448 @@
+{
+ "id": 5373556008,
+ "title": "Flight Software Engineer",
+ "absolute_url": "https://job-boards.greenhouse.io/k2spacecorporation/jobs/5373556008",
+ "questions": [
+  {
+   "description": null,
+   "label": "First Name",
+   "required": true,
+   "fields": [
+    {
+     "name": "first_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Last Name",
+   "required": true,
+   "fields": [
+    {
+     "name": "last_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Preferred First Name",
+   "required": false,
+   "fields": [
+    {
+     "name": "preferred_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Email",
+   "required": true,
+   "fields": [
+    {
+     "name": "email",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Phone",
+   "required": true,
+   "fields": [
+    {
+     "name": "phone",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Resume/CV",
+   "required": true,
+   "fields": [
+    {
+     "name": "resume",
+     "type": "input_file",
+     "values": []
+    },
+    {
+     "name": "resume_text",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Cover Letter",
+   "required": false,
+   "fields": [
+    {
+     "name": "cover_letter",
+     "type": "input_file",
+     "values": []
+    },
+    {
+     "name": "cover_letter_text",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "LinkedIn profile",
+   "required": false,
+   "fields": [
+    {
+     "name": "question_18107884008",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "How did you hear about this job?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18107885008",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Your current location",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18107886008",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "We value in-person collaboration, and this role requires in-office presence 3 days per week with periodic travel to K2's headquarters in Torrance, CA. Are you able to support this hybrid expectation?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18107887008",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Yes",
+       "value": 43216971008
+      },
+      {
+       "label": "No",
+       "value": 43216972008
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "What is your ideal start date?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18107888008",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "What are your base salary expectations?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18107889008",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Active Security Clearance(s) ",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18107890008",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Top Secret SCI with Polygraph",
+       "value": 43216973008
+      },
+      {
+       "label": "Top Secret SCI/SAP",
+       "value": 43216974008
+      },
+      {
+       "label": "Top Secret",
+       "value": 43216975008
+      },
+      {
+       "label": "Secret",
+       "value": 43216976008
+      },
+      {
+       "label": "DOE Level Q",
+       "value": 43216977008
+      },
+      {
+       "label": "Expired clearance",
+       "value": 43216978008
+      },
+      {
+       "label": "Never held a clearance",
+       "value": 43216979008
+      },
+      {
+       "label": "Do not wish to disclose",
+       "value": 43216980008
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Are you legally authorized to work in the United States?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18107891008",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "I am authorized to work in the United States for any employer",
+       "value": 43216981008
+      },
+      {
+       "label": "I am authorized to work in the United States for my present employer only",
+       "value": 43216982008
+      },
+      {
+       "label": "I require sponsorship to work in the United States",
+       "value": 43216983008
+      },
+      {
+       "label": "I am not authorized to work in the United States",
+       "value": 43216984008
+      },
+      {
+       "label": "My status to work in the United States is unknown",
+       "value": 43216985008
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "<p>To conform to U.S. Government space technology export regulations, including the International Traffic in Arms Regulations (ITAR) you must be a U.S. citizen, lawful permanent resident of the U.S., protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the required authorizations from the U.S. Department of State. Learn more about ITAR&nbsp;<u><a href=\"https://www.pmddtc.state.gov/?id=ddtc_kb_article_page&amp;sys_id=24d528fddbfc930044f9ff621f961987\" target=\"_blank\" rel=\"noopener\">here</a></u>.</p>",
+   "label": "Citizenship Status",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_18107892008",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "U.S. citizen or national of the United States",
+       "value": 43216986008
+      },
+      {
+       "label": "U.S. lawful permanent resident",
+       "value": 43216987008
+      },
+      {
+       "label": "Refugee under 8 U.S.C 1157",
+       "value": 43216988008
+      },
+      {
+       "label": "Aslyee under 8 U.S.C 1158",
+       "value": 43216989008
+      },
+      {
+       "label": "Authorized to work in the United States under the Deferred Action for Childhood Arrivals (DACA) program",
+       "value": 43216990008
+      },
+      {
+       "label": "Other (please explain)",
+       "value": 43216991008
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "If Other, please explain:",
+   "required": false,
+   "fields": [
+    {
+     "name": "question_18107893008",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  }
+ ],
+ "location_questions": [],
+ "compliance": [
+  {
+   "type": "eeoc",
+   "questions": []
+  },
+  {
+   "type": "eeoc",
+   "questions": [
+    {
+     "required": false,
+     "label": "DisabilityStatus",
+     "fields": [
+      {
+       "name": "disability_status",
+       "type": "multi_value_single_select",
+       "values": [
+        {
+         "label": "I do not want to answer",
+         "value": "3"
+        },
+        {
+         "label": "No, I do not have a disability and have not had one in the past",
+         "value": "2"
+        },
+        {
+         "label": "Yes, I have a disability, or have had one in the past",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "eeoc",
+   "questions": [
+    {
+     "required": false,
+     "label": "VeteranStatus",
+     "fields": [
+      {
+       "name": "veteran_status",
+       "type": "multi_value_single_select",
+       "values": [
+        {
+         "label": "I don't wish to answer",
+         "value": "3"
+        },
+        {
+         "label": "I identify as one or more of the classifications of a protected veteran",
+         "value": "2"
+        },
+        {
+         "label": "I am not a protected veteran",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "eeoc",
+   "questions": [
+    {
+     "required": false,
+     "label": "Race",
+     "fields": [
+      {
+       "name": "race",
+       "type": "multi_value_single_select",
+       "values": [
+        {
+         "label": "Decline To Self Identify",
+         "value": "8"
+        },
+        {
+         "label": "Two or More Races",
+         "value": "7"
+        },
+        {
+         "label": "Native Hawaiian or Other Pacific Islander",
+         "value": "6"
+        },
+        {
+         "label": "White",
+         "value": "5"
+        },
+        {
+         "label": "Hispanic or Latino",
+         "value": "4"
+        },
+        {
+         "label": "Black or African American",
+         "value": "3"
+        },
+        {
+         "label": "Asian",
+         "value": "2"
+        },
+        {
+         "label": "American Indian or Alaskan Native",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "required": false,
+     "label": "Gender",
+     "fields": [
+      {
+       "name": "gender",
+       "type": "multi_value_single_select",
+       "values": [
+        {
+         "label": "Decline To Self Identify",
+         "value": "3"
+        },
+        {
+         "label": "Female",
+         "value": "2"
+        },
+        {
+         "label": "Male",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "demographic_questions": null
+}

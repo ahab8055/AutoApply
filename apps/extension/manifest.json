@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "AutoApply",
+  "version": "0.1.0",
+  "description": "Fills and submits your reviewed AutoApply applications in your own browser; sends LinkedIn/Indeed/CareerHound/YC jobs to AutoApply.",
+  "background": {
+    "service_worker": "sw.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "icons": {
+    "128": "icon.png"
+  },
+  "options_page": "options.html",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://job-boards.greenhouse.io/*",
+    "https://boards.greenhouse.io/*",
+    "https://jobs.ashbyhq.com/*",
+    "https://*.linkedin.com/*",
+    "https://*.indeed.com/*",
+    "https://www.careerhound.io/*",
+    "https://www.ycombinator.com/*",
+    "https://www.workatastartup.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.linkedin.com/*",
+        "https://*.indeed.com/*",
+        "https://www.careerhound.io/*",
+        "https://www.ycombinator.com/jobs*",
+        "https://www.ycombinator.com/companies/*/jobs/*",
+        "https://www.workatastartup.com/*"
+      ],
+      "js": [
+        "jobs.js",
+        "inject.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+{
+ "id": 8395642,
+ "title": "Staff Software Engineer, OS Integration",
+ "absolute_url": "https://job-boards.greenhouse.io/mozilla/jobs/8395642",
+ "questions": [
+  {
+   "description": null,
+   "label": "First Name",
+   "required": true,
+   "fields": [
+    {
+     "name": "first_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Last Name",
+   "required": true,
+   "fields": [
+    {
+     "name": "last_name",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Email",
+   "required": true,
+   "fields": [
+    {
+     "name": "email",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Phone",
+   "required": false,
+   "fields": [
+    {
+     "name": "phone",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Resume/CV",
+   "required": true,
+   "fields": [
+    {
+     "name": "resume",
+     "type": "input_file",
+     "values": []
+    },
+    {
+     "name": "resume_text",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Cover Letter",
+   "required": false,
+   "fields": [
+    {
+     "name": "cover_letter",
+     "type": "input_file",
+     "values": []
+    },
+    {
+     "name": "cover_letter_text",
+     "type": "textarea",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "LinkedIn Profile",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70953410",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Website",
+   "required": false,
+   "fields": [
+    {
+     "name": "question_70893703",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "How did you hear about this job?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70893704[]",
+     "type": "multi_value_multi_select",
+     "values": [
+      {
+       "label": "Referred by Current Mozilla Employee",
+       "value": 765334790
+      },
+      {
+       "label": "I am a Mozilla Contributor",
+       "value": 765334791
+      },
+      {
+       "label": "LinkedIn",
+       "value": 765334792
+      },
+      {
+       "label": "Career Site",
+       "value": 765334793
+      },
+      {
+       "label": "University Career Fair/Event",
+       "value": 765334794
+      },
+      {
+       "label": "Recruiting Open House Event",
+       "value": 765334795
+      },
+      {
+       "label": "Tech Talk",
+       "value": 765334796
+      },
+      {
+       "label": "Hackathon",
+       "value": 765334797
+      },
+      {
+       "label": "Social Media",
+       "value": 765334798
+      },
+      {
+       "label": "Other",
+       "value": 765334799
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "If referred by a current Mozilla employee, please tell us who.",
+   "required": false,
+   "fields": [
+    {
+     "name": "question_70893705",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Have you been employed by Mozilla before?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70893706",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Yes",
+       "value": 1
+      },
+      {
+       "label": "No",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "If offered this position would you be able to fill the position in one of the countries listed on the job posting without relocation assistance from Mozilla?\n\n",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70893707",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Yes",
+       "value": 1
+      },
+      {
+       "label": "No",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Are you authorized to work lawfully in the country to which you are applying for Mozilla?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70893708",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Yes",
+       "value": 765334800
+      },
+      {
+       "label": "No",
+       "value": 765334801
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "(Skip this question if you are applying to work in Canada or the UK). Do you now or in the future require sponsorship? ",
+   "required": false,
+   "fields": [
+    {
+     "name": "question_70893709",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Yes",
+       "value": 1
+      },
+      {
+       "label": "No",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": "<p>I have received, read and understand the <a href=\"https://docs.google.com/document/d/e/2PACX-1vTEeCImDA-kqr0wm3JwfOv_2MS5FZ8oyL2pEWfVsZbeO87E41r2wePoOhppQ4qX6w/pub\">privacy notice</a> for job applicants at Mozilla.</p>\n<p>&nbsp;</p>",
+   "label": "Applicant Privacy Notice",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70893710",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Yes",
+       "value": 765334789
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Current Employer",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70893711",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Current Job Title",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70893712",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Are you currently located in Sweden?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70953411",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Yes",
+       "value": 1
+      },
+      {
+       "label": "No",
+       "value": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "What is the programming language you use most in your professional work? ",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70953412",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "How many years of professional software engineering experience do you have?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70953413",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "Less than 3 years",
+       "value": 765562798
+      },
+      {
+       "label": "3\u20134 years",
+       "value": 765562799
+      },
+      {
+       "label": "5\u20137 years",
+       "value": 765562800
+      },
+      {
+       "label": "8+ years",
+       "value": 765562801
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Which statement best describes your Windows development experience?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70953414",
+     "type": "multi_value_single_select",
+     "values": [
+      {
+       "label": "I have developed or maintained Windows desktop software using C++ and native Windows APIs or frameworks.",
+       "value": 765562802
+      },
+      {
+       "label": "I have developed Windows desktop software, primarily using other languages or frameworks.",
+       "value": 765562803
+      },
+      {
+       "label": "I have built cross-platform software and personally investigated or fixed Windows-specific issues.",
+       "value": 765562804
+      },
+      {
+       "label": "I use Windows as a development environment but have not worked on Windows-specific functionality.",
+       "value": 765562805
+      },
+      {
+       "label": "I have no Windows development experience - but I'm excited to learn!",
+       "value": 765562806
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Which operating systems have you developed or debugged desktop applications on using C or C++?",
+   "required": true,
+   "fields": [
+    {
+     "name": "question_70953415[]",
+     "type": "multi_value_multi_select",
+     "values": [
+      {
+       "label": "Windows",
+       "value": 765562807
+      },
+      {
+       "label": "macOS",
+       "value": 765562808
+      },
+      {
+       "label": "Linux",
+       "value": 765562809
+      },
+      {
+       "label": "None of the above",
+       "value": 765562810
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "location_questions": [
+  {
+   "description": null,
+   "label": "Longitude",
+   "required": true,
+   "fields": [
+    {
+     "name": "longitude",
+     "type": "input_hidden",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Latitude",
+   "required": true,
+   "fields": [
+    {
+     "name": "latitude",
+     "type": "input_hidden",
+     "values": []
+    }
+   ]
+  },
+  {
+   "description": null,
+   "label": "Location",
+   "required": true,
+   "fields": [
+    {
+     "name": "location",
+     "type": "input_text",
+     "values": []
+    }
+   ]
+  }
+ ],
+ "compliance": null,
+ "demographic_questions": null
+}
