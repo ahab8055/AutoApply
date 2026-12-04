@@ -137,19 +137,6 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
 
-  apps/worker:
-    dependencies:
-      '@autoapply/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
-      pg-boss:
-        specifier: ^12.38.2
-        version: 12.38.2(@opentelemetry/api@1.10.0)
-    devDependencies:
-      tsx:
-        specifier: ^4.23.15
-        version: 4.23.15
-
   packages/shared:
     dependencies:
       zod:

@@ -1,4 +1,3 @@
-# Worker is NOT here: it runs on the host for a headed Playwright browser (ADR 0001).
 services:
   db:
     image: postgres:17

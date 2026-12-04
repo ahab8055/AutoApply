@@ -6,9 +6,8 @@ export const loginSchema = z.object({
 });
 export type LoginInput = z.infer<typeof loginSchema>;
 
-/** pg-boss queue names. Add new queues here so api + worker agree. */
+/** pg-boss queue names. Add new queues here. */
 export const QUEUES = {
-  systemPing: 'system.ping',
   resumeExtract: 'resume.extract',
   jobsDiscover: 'jobs.discover',
   jobsDiscoverAll: 'jobs.discover-all',
@@ -24,8 +23,8 @@ export const QUEUES = {
 } as const;
 
 /**
- * createQueue options. Applied only when a queue is first created, by whichever process starts first
- * (api or worker), so both must pass these. Changing them later needs updateQueue; policy never changes.
+ * createQueue options. Applied only when a queue is first created. Changing them later needs updateQueue;
+ * policy never changes.
  */
 export const QUEUE_OPTIONS: Partial<Record<string, { policy?: 'standard' | 'stately'; retryLimit?: number; retryDelay?: number; retryBackoff?: boolean }>> = {
   // one queued job per singletonKey (job id); LLM 429s retried with backoff
@@ -38,7 +37,6 @@ export const QUEUE_OPTIONS: Partial<Record<string, { policy?: 'standard' | 'stat
   [QUEUES.applicationResult]: { retryLimit: 3, retryDelay: 30 },
 };
 
-export type SystemPingPayload = { requestedAt: string };
 export type ResumeExtractPayload = { resumeId: string };
 export type JobsDiscoverPayload = { sourceId: string };
 export type JobsMatchPayload = { jobId: string };
@@ -63,7 +61,6 @@ export * from './answers';
 export * from './jobs';
 export * from './match';
 export * from './tailor';
-export type SystemPingResult = { pong: true; handledAt: string; worker: string };
 export * from './forms';
 export * from './submit';
 export * from './automation';
