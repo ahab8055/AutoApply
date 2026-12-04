@@ -15,7 +15,7 @@ Want anyone to read the code and collaborate on GitHub.
 - Apache-2.0 — permissive + patent grant, more boilerplate.
 
 ## Decision
-MIT, public repo `ahab8055/AutoApply`. Whole `docs/` vault + `CLAUDE.md` published: ADRs/PRD explain the why to contributors. Third-party `.claude/skills/` gitignored (own licenses). CI (`.github/workflows/ci.yml`) runs typecheck + tests; DB tests skip without `DATABASE_URL`.
+MIT, public repo `ahab8055/AutoApply`. Whole `docs/` vault + `CLAUDE.md` published: ADRs/PRD explain the why to contributors. Third-party `.claude/skills/` gitignored (own licenses). CI (`.github/workflows/ci.yml`) runs typecheck + all tests against a Postgres 17 service.
 
 ## Consequences
 Anyone may fork, incl. closed/commercial use. Never commit `.env`, `storage/`, real resumes — public history is permanent. Contributor guide: `CONTRIBUTING.md`; vulns via private reporting (`SECURITY.md`).

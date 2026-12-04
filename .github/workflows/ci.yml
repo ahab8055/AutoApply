@@ -8,6 +8,18 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: autoapply
+          POSTGRES_PASSWORD: autoapply
+          POSTGRES_DB: autoapply
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # API config requires it at import; DB tests run against the service (they migrate themselves)
+      DATABASE_URL: postgres://autoapply:autoapply@localhost:5432/autoapply
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -18,5 +30,5 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @autoapply/shared build
       - run: pnpm typecheck
-      # DB tests skip without DATABASE_URL; extension tests use the runner's preinstalled Chrome
+      # extension tests use the runner's preinstalled Chrome
       - run: pnpm test
