@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
 
+# new pushes to a PR cancel its older run
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
