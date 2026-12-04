@@ -8,7 +8,7 @@ type AshbyField = { path: string; title: string; type: string; isDeactivated?: b
 type AshbyForm = { sections: { fieldEntries: { field?: AshbyField; isRequired?: boolean }[] }[] };
 export type AshbyPosting = { data?: { jobPosting?: { applicationForm?: AshbyForm | null; surveyForms?: AshbyForm[] | null } | null } };
 
-/** Ashby system paths → our standard names (map-fields keys). Worker reverses this (apps/worker/src/ashby.ts). */
+/** Ashby system paths → our standard names (map-fields keys). Extension reverses this (apps/extension/fill.js). */
 export const ASHBY_SYSTEM: Record<string, string> = {
   _systemfield_name: 'full_name',
   _systemfield_email: 'email',

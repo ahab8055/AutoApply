@@ -7,6 +7,7 @@ updated: 2026-12-04
 Claude reads this first every session. Keep it short and current.
 
 ## Current state
+- 2026-12-04: `apps/worker` removed (only answered the Phase 0 ping); submissions = extension, other queues = API ([[decisions/0022-remove-worker]]).
 - 2026-12-04: open-sourced (MIT) at github.com/ahab8055/AutoApply with CI, CONTRIBUTING, SECURITY ([[decisions/0021-open-source-mit]], [[sessions/2026-12-04-open-source]]).
 - 2026-12-01: YC jobs (ycombinator.com/jobs + workatastartup.com) added as 4th extension site: scrape, inline button, Search ([[decisions/0020-yc-jobs]], [[sessions/2026-12-01-yc-jobs]]).
 - 2026-11-30: local LLM via Ollama (`ollama/qwen3:8b` in `MATCH_MODEL`); tailor → prepare → submit now chained by queue kicks instead of waiting 5/10-min crons; run without Docker via `pnpm db:setup` + `pnpm dev`/`pnpm start` ([[decisions/0019-local-ollama-and-event-chain]], [[sessions/2026-11-30-local-llm]]).

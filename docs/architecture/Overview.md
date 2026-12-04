@@ -9,8 +9,6 @@ Stack: [[decisions/0001-tech-stack]] (accepted). Plan: [[product/Project Plan]].
 
 ```
 apps/web (Next.js)  ──HTTP──>  apps/api (NestJS)  ──>  PostgreSQL (data + pg-boss queue)
-                                                         ^
-apps/worker (Node, host: ping only) ───────pg-boss──────┘
 apps/extension (Chrome MV3, user's browser) ──HTTP /api/extension/*──> apps/api
                                                        local disk volume: resumes, generated docs
 ```
@@ -27,7 +25,7 @@ apps/extension (Chrome MV3, user's browser) ──HTTP /api/extension/*──> a
 - `resume.extract` (LLM) runs **inside the API process** (`ResumesService.onModuleInit`): no browser needed, schema stays in one app.
 - `jobs.discover` (one job per board source) + `jobs.discover-all` (cron every 6 h) also run in the API (`JobsService`) — HTTP only. See [[decisions/0003-job-sources]].
 - `jobs.match` (one per job, concurrency 1, stately) + `jobs.match-sweep` (hourly backfill of unmatched/pending) run in the API (`MatchService`). See [[decisions/0004-job-matching]].
-- `application.submit` is pulled by the Chrome extension over HTTP (`POST /extension/next`), not a pg-boss worker. `apps/worker` only answers the system ping.
+- `application.submit` is pulled by the Chrome extension over HTTP (`POST /extension/next`), not a pg-boss worker. There is no separate worker process ([[decisions/0022-remove-worker]]).
 
 ## Profile data
 - `profile_sections`: one JSONB row per section, `verified` + `source` (manual|resume). Shapes in `packages/shared/src/profile.ts`.
@@ -80,7 +78,7 @@ apps/extension (Chrome MV3, user's browser) ──HTTP /api/extension/*──> a
 - Backups: `scripts/backup.sh` → `~/AutoApply-backups` daily via launchd (`pnpm backup:install`), `pnpm restore <dir>`.
 
 ## Where invariants live
-All in `apps/api` / `apps/worker` code with tests — never in UI or external tools. See [[knowledge/Invariants]].
+All in `apps/api` code with tests — never in UI or external tools. See [[knowledge/Invariants]].
 
 ## Chrome extension ([[decisions/0014-chrome-extension-submitter]])
 - `apps/extension`: `sw.js` (poll/claim/watch/report), `fill.js` (Greenhouse + Ashby filler, answer capture), `jobs.js` (LinkedIn/Indeed scrape on click), popup + options (API URL, token).

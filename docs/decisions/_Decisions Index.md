@@ -28,3 +28,4 @@ One file per decision: `decisions/NNNN-short-title.md` from [[templates/ADR]]. N
 | 0019 | [[decisions/0019-local-ollama-and-event-chain\|Local Ollama provider + event-driven apply chain]] | accepted |
 | 0020 | [[decisions/0020-yc-jobs\|YC jobs as 4th extension site]] | accepted |
 | 0021 | [[decisions/0021-open-source-mit\|Open source under MIT, vault included]] | accepted |
+| 0022 | [[decisions/0022-remove-worker\|Remove apps/worker]] | accepted |

@@ -13,7 +13,6 @@ Design docs live in `docs/` (an Obsidian vault): product spec `docs/product/PRD.
 ```
 apps/api      NestJS API (auth, business rules, migrations on boot)
 apps/web      Next.js dashboard (proxies /api/* to the API)
-apps/worker   pg-boss worker; runs on host for headed Playwright
 apps/extension  Chrome extension: imports jobs, fills + submits forms in your browser
 packages/shared  zod schemas, queue names, shared types
 ```
@@ -24,9 +23,9 @@ cp .env.example .env          # set POSTGRES_PASSWORD and matching DATABASE_URL
 pnpm install
 pnpm db:up                    # Postgres in Docker
 pnpm user:create you@example.com   # prompts for password (min 12 chars)
-pnpm dev                      # api :3001, web :3000, worker
+pnpm dev                      # api :3001, web :3000
 ```
-Open http://localhost:3000, sign in, click **Run test job**.
+Open http://localhost:3000 and sign in.
 
 Without Docker (Postgres installed locally, e.g. `brew install postgresql@17 && brew services start postgresql@17`):
 ```sh
@@ -34,14 +33,13 @@ cp .env.example .env          # DATABASE_URL port → 5432 (local Postgres defau
 pnpm install
 pnpm db:setup                 # creates the role + database from DATABASE_URL (idempotent)
 pnpm user:create you@example.com
-pnpm dev                      # hot reload; or `pnpm start` = build + run api, web, worker
+pnpm dev                      # hot reload; or `pnpm start` = build + run api, web
 ```
 `db:setup` connects as your OS user (Homebrew default superuser); set `PGADMIN_URL=postgres://postgres:pw@localhost:5432/postgres` if yours differs. Local LLM: run Ollama on the host, default `OLLAMA_URL` is localhost.
 
-Full Docker (db + api + web; worker still on host):
+Full Docker (db + api + web):
 ```sh
 docker compose up -d --build
-pnpm --filter @autoapply/worker dev
 ```
 
 ## Schema changes
