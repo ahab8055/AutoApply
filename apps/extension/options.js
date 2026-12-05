@@ -1,6 +1,6 @@
 const $ = (id) => document.getElementById(id);
 chrome.storage.local.get(['api', 'token']).then(({ api, token }) => {
-  $('api').value = api ?? 'http://localhost:3001/api';
+  $('api').value = api ?? 'http://localhost:4561/api';
   $('token').value = token ?? '';
 });
 $('save').onclick = async () => {

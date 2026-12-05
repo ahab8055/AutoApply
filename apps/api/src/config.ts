@@ -8,7 +8,7 @@ try {
 
 const schema = z.object({
   DATABASE_URL: z.string().min(1),
-  API_PORT: z.coerce.number().int().default(3001),
+  API_PORT: z.coerce.number().int().default(4561),
   API_HOST: z.string().default('127.0.0.1'),
   COOKIE_SECURE: z.enum(['true', 'false']).default('false').transform((v) => v === 'true'),
   LOG_LEVEL: z.string().default('info'),

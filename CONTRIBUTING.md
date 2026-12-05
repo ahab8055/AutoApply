@@ -3,7 +3,7 @@
 Thanks for helping! Issues, bug reports, and PRs are all welcome.
 
 ## Getting started
-1. Fork, clone, and follow **Setup** in [README.md](README.md).
+1. Fork, clone, and follow [SETUP.md](SETUP.md).
 2. Read `docs/Home.md` and `docs/knowledge/Invariants.md` — the hard rules (daily cap, no fabricated resume data, no guessed answers, no double-submits) must never break.
 
 ## Making a change

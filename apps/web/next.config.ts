@@ -1,7 +1,7 @@
 import { resolve } from 'node:path';
 import type { NextConfig } from 'next';
 
-const apiUrl = process.env.API_URL ?? 'http://localhost:3001';
+const apiUrl = process.env.API_URL ?? 'http://localhost:4561';
 
 const nextConfig: NextConfig = {
   output: 'standalone',

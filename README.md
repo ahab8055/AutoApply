@@ -17,30 +17,16 @@ apps/extension  Chrome extension: imports jobs, fills + submits forms in your br
 packages/shared  zod schemas, queue names, shared types
 ```
 
-## Setup (Node 22+, pnpm; Docker optional)
+## Quick start
+Needs Node 22+, pnpm, Chrome, and Docker (or a local Postgres). **Full step-by-step guide: [SETUP.md](SETUP.md)** (LLM keys, Chrome extension, first run, troubleshooting).
 ```sh
-cp .env.example .env          # set POSTGRES_PASSWORD and matching DATABASE_URL
+cp .env.example .env          # set POSTGRES_PASSWORD and the same password in DATABASE_URL; add an LLM key
 pnpm install
-pnpm db:up                    # Postgres in Docker
+pnpm db:up                    # Postgres in Docker on :5433 (no Docker: see SETUP.md)
 pnpm user:create you@example.com   # prompts for password (min 12 chars)
 pnpm dev                      # api :3001, web :3000
 ```
-Open http://localhost:3000 and sign in.
-
-Without Docker (Postgres installed locally, e.g. `brew install postgresql@17 && brew services start postgresql@17`):
-```sh
-cp .env.example .env          # DATABASE_URL port → 5432 (local Postgres default)
-pnpm install
-pnpm db:setup                 # creates the role + database from DATABASE_URL (idempotent)
-pnpm user:create you@example.com
-pnpm dev                      # hot reload; or `pnpm start` = build + run api, web
-```
-`db:setup` connects as your OS user (Homebrew default superuser); set `PGADMIN_URL=postgres://postgres:pw@localhost:5432/postgres` if yours differs. Local LLM: run Ollama on the host, default `OLLAMA_URL` is localhost.
-
-Full Docker (db + api + web):
-```sh
-docker compose up -d --build
-```
+Open http://localhost:4560, sign in, then follow [SETUP.md](SETUP.md) from step 8 (resume, profile, sources, extension).
 
 ## Schema changes
 Edit `apps/api/src/db/schema.ts`, then `pnpm db:generate`. Migrations apply when the API boots.

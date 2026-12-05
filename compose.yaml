@@ -17,7 +17,7 @@ services:
     environment:
       DATABASE_URL: postgres://autoapply:${POSTGRES_PASSWORD}@db:5432/autoapply
       API_HOST: 0.0.0.0
-      API_PORT: 3001
+      API_PORT: 4561
       COOKIE_SECURE: ${COOKIE_SECURE:-false}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       STORAGE_DIR: /repo/storage
@@ -28,16 +28,16 @@ services:
       # ollama/* models: Ollama runs on the Mac host (Docker on macOS has no GPU), ADR 0019
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434/v1}
     volumes: [storage:/repo/storage]
-    ports: ["127.0.0.1:3001:3001"]
+    ports: ["127.0.0.1:4561:4561"]
     depends_on:
       db: { condition: service_healthy }
 
   web:
-    build: { context: ., target: web, args: { API_URL: "http://api:3001" } }
+    build: { context: ., target: web, args: { API_URL: "http://api:4561" } }
     environment:
       HOSTNAME: 0.0.0.0
-      PORT: 3000
-    ports: ["127.0.0.1:3000:3000"]
+      PORT: 4560
+    ports: ["127.0.0.1:4560:4560"]
     depends_on: [api]
 
 volumes:
