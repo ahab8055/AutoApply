@@ -10,7 +10,7 @@ COPY packages/shared/package.json packages/shared/
 RUN pnpm install --frozen-lockfile
 COPY . .
 # Next rewrites are resolved at build time
-ARG API_URL=http://api:3001
+ARG API_URL=http://api:4561
 ENV API_URL=$API_URL
 RUN pnpm --filter @autoapply/shared build \
  && pnpm --filter @autoapply/api build \

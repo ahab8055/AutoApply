@@ -3,7 +3,7 @@
 // State lives in chrome.storage.local: MV3 workers sleep and the extension may be reloaded mid-attempt; the attempt must
 // survive both (session storage is wiped on reload → attempt forgotten, stuck 'submitting' until the API sweep).
 
-const DEFAULT_API = 'http://localhost:3001/api';
+const DEFAULT_API = 'http://localhost:4561/api';
 const AUTO_MS = 5 * 60_000; // after our Submit click, wait this long for confirmation
 const HANDOFF_MS = 10 * 60_000; // user gets this long to finish a handed-off form
 const FILL_MS = 20 * 60_000; // human-paced fill + slow page load upper bound

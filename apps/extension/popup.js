@@ -37,7 +37,7 @@ function fillForm(s) {
 
 /** First use: start from profile preferences; no token / API down → blank form. */
 async function fromProfile() {
-  const { api = 'http://localhost:3001/api', token } = await chrome.storage.local.get(['api', 'token']);
+  const { api = 'http://localhost:4561/api', token } = await chrome.storage.local.get(['api', 'token']);
   const base = { sites: ['linkedin', 'indeed', 'careerhound', 'yc'] };
   if (!token) return base;
   try {
