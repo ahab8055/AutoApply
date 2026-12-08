@@ -1,19 +1,19 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8" />
-<style>
-  body { font: 13px system-ui, sans-serif; width: 300px; margin: 12px; }
-  button { width: 100%; padding: 8px; margin: 4px 0; cursor: pointer; }
-  p { margin: 6px 0; }
-  .muted { color: #666; }
-  details { border: 1px solid #ddd; border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; }
-  summary { font-weight: 600; cursor: pointer; }
-  label { display: block; margin: 6px 0 2px; }
-  input[type='text'], select { width: 100%; padding: 5px; box-sizing: border-box; }
-  fieldset { border: 0; padding: 0; margin: 6px 0 0; }
-  legend { padding: 0; margin-bottom: 2px; }
-  fieldset label { display: inline-block; margin: 0 8px 2px 0; }
-</style>
-<p><strong>AutoApply</strong></p>
+<title>AutoApply</title>
+<link rel="stylesheet" href="ui.css" />
+<body class="popup">
+<header>
+  <strong class="brand">AutoApply</strong>
+  <button id="opts" class="icon" type="button" aria-label="Settings" title="Settings">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h10M18 18h2M16 4v4M8 10v4M16 16v4" /></svg>
+  </button>
+</header>
+<p id="status" class="status" role="status">…</p>
+<label class="switch"><input id="toggle" type="checkbox" role="switch" /> Take submissions in this browser</label>
+<button id="send" class="block" type="button">Send jobs on this page</button>
+<p id="send-hint" class="hint"></p>
 <details id="search-box" open>
   <summary>Search jobs</summary>
   <form id="search">
@@ -58,12 +58,10 @@
       <label><input type="checkbox" name="sites" value="careerhound" /> CareerHound</label>
       <label><input type="checkbox" name="sites" value="yc" /> YC (Work at a Startup)</label>
     </fieldset>
-    <button type="submit">Search</button>
+    <button class="secondary block" type="submit">Search</button>
   </form>
 </details>
-<p id="status" class="muted" role="status">…</p>
-<button id="send">Send jobs on this page</button>
-<button id="toggle"></button>
-<button id="opts" class="muted">Settings</button>
 <script src="search.js"></script>
 <script src="popup.js"></script>
+</body>
+</html>

@@ -5,6 +5,7 @@ type: moc
 
 Log per meaningful work session: `sessions/YYYY-MM-DD-topic.md` from [[templates/Session]]. Newest first.
 
+- [[sessions/2026-12-08-dashboard-redesign]]
 - [[sessions/2026-12-04-open-source]]
 - [[sessions/2026-12-01-yc-jobs]]
 - [[sessions/2026-11-30-local-llm]]

@@ -24,15 +24,16 @@ export default function LoginPage() {
   }
 
   return (
-    <main>
-      <h1>AutoApply</h1>
+    <main className="auth">
+      <h1 className="text-center">AutoApply</h1>
+      <p className="muted mt-0 text-center">Sign in to your job pipeline</p>
       <form className="card" onSubmit={onSubmit}>
         <label htmlFor="email">Email</label>
         <input id="email" name="email" type="email" autoComplete="username" required />
         <label htmlFor="password">Password</label>
         <input id="password" name="password" type="password" autoComplete="current-password" required />
         <p role="alert" className="error">{error}</p>
-        <button type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+        <button type="submit" className="w-full" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>
     </main>
   );

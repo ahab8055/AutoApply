@@ -1,9 +1,10 @@
 'use client';
 
 import { JOB_SOURCE_KINDS, MATCH_CLASS_LABELS, WORK_MODES, type JobTriage, MATCH_CRITERIA, type JobRecord, type JobSource, type JobSourceKind, type MatchAnalysis, type MatchCriterion } from '@autoapply/shared';
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
 import { Nav } from '../nav';
+import { Icon } from '../icons';
 
 type Msg = { ok: boolean; text: string } | null;
 type Row = Omit<JobRecord, 'description'>;
@@ -27,6 +28,23 @@ export default function JobsPage() {
   const [tri, setTri] = useState('active');
   const [mode, setMode] = useState('');
   const [sort, setSort] = useState<'score' | 'new'>('score');
+  const [openIds, setOpenIds] = useState<Set<string>>(new Set());
+  const toggle = (id: string) => setOpenIds((prev) => { const next = new Set(prev); if (!next.delete(id)) next.add(id); return next; });
+  // one listener closes any open "More" menu on outside click, on picking an item, or on Escape
+  useEffect(() => {
+    const close = (e: Event) => {
+      const esc = e.type === 'keydown' && (e as KeyboardEvent).key === 'Escape';
+      if (e.type === 'keydown' && !esc) return;
+      const inSummary = (e.target as Element).closest?.('summary');
+      document.querySelectorAll<HTMLDetailsElement>('details.menu[open]').forEach((m) => (esc || !inSummary || !m.contains(inSummary)) && m.removeAttribute('open'));
+    };
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('click', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, []);
 
   const load = useCallback(async () => {
     const [j, s] = await Promise.all([api<typeof jobs>('/jobs'), api<JobSource[]>('/job-sources')]);
@@ -109,8 +127,14 @@ export default function JobsPage() {
 
   const jobList = (
       <section className="card" aria-labelledby="h-jobs">
-        <h2 id="h-jobs">Jobs ({shown.length} of {jobs.length})</h2>
-        <p className="muted">Match scores are AI-generated recommendations, not a guarantee of hiring eligibility.</p>
+        <header>
+          <h2 id="h-jobs">All jobs <span className="badge">{shown.length} of {jobs.length}</span></h2>
+          <span className="row">
+            <p role="status" className={`my-0 text-[13px] ${jobsMsg?.ok ? 'muted' : 'error'}`}>{jobsMsg?.text}</p>
+            <button type="button" className="secondary" disabled={busy || !jobs.length} onClick={rescore}>Rescore all</button>
+          </span>
+        </header>
+        <p className="muted mt-0 text-[13px]">Match scores are AI-generated recommendations, not a guarantee of hiring eligibility.</p>
         <div className="grid">
           <div>
             <label htmlFor="f-q">Search</label>
@@ -149,42 +173,58 @@ export default function JobsPage() {
             </select>
           </div>
         </div>
-        <div className="row">
-          <button type="button" className="secondary" disabled={busy || !jobs.length} onClick={rescore}>Rescore all</button>
-          <p role="status" className={jobsMsg?.ok ? 'muted' : 'error'}>{jobsMsg?.text}</p>
-        </div>
-        {shown.length === 0 ? <p className="muted">None.</p> : (
+        {shown.length === 0 ? <p className="empty">No jobs match these filters.</p> : (
+          <div className="table-wrap xl:overflow-visible">
           <table>
-            <thead><tr><th>Job</th><th>Match</th><th>Location</th><th>Discovered</th><th></th></tr></thead>
+            <thead><tr><th scope="col">Job</th><th scope="col">Match</th><th scope="col">Location</th><th scope="col">Discovered</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>
-              {shown.map((j) => (
-                <tr key={j.id}>
-                  <td>
-                    <a href={j.url} target="_blank" rel="noopener noreferrer">{j.title}</a><br />
-                    <span className="muted">{j.company}{j.employmentType && ` · ${j.employmentType}`}{salary(j) && ` · ${salary(j)}`} · {j.source}</span>
-                    {j.matchingSkills && <><br /><small><b>Has:</b> {short(j.matchingSkills)} · <b>Missing:</b> {short(j.missingSkills)}</small></>}
-                    <MatchDetails id={j.id} />
-                  </td>
-                  <td><MatchBadge job={j} /></td>
-                  <td>{j.location || '—'}{j.workMode !== 'unknown' && <> <span className="badge">{j.workMode}</span></>}</td>
-                  <td>{when(j.discoveredAt)}</td>
-                  <td>
-                    {j.triage !== 'new' && <span className={`badge ${j.triage === 'saved' ? 'ok' : ''}`}>{j.triage}</span>}
-                    <div className="row">
-                      {j.triage !== 'saved' && <button type="button" className="secondary" onClick={() => triage(j, 'saved')}>Save</button>}
-                      {j.triage !== 'ignored' && <button type="button" className="secondary" onClick={() => triage(j, 'ignored')}>Ignore</button>}
-                      {j.triage !== 'new' && <button type="button" className="secondary" onClick={() => triage(j, 'new')}>Reset</button>}
-                    </div>
-                    <div className="row">
-                      {j.tailorStatus ? <a href={`/jobs/${j.id}/resume`}>Resume{j.tailorStatus !== 'done' && ` (${j.tailorStatus})`}</a>
-                        : <button type="button" className="secondary" onClick={() => tailor(j)}>Tailor resume</button>}
-                      {(j.source === 'greenhouse' || j.source === 'ashby') && <a href={`/jobs/${j.id}/form`}>Form</a>}
-                    </div>
-                  </td>
-                </tr>
-              ))}
+              {shown.map((j) => {
+                const form = j.source === 'greenhouse' || j.source === 'ashby';
+                const isOpen = openIds.has(j.id);
+                const resume = `Resume${j.tailorStatus && j.tailorStatus !== 'done' ? ` (${j.tailorStatus})` : ''}`;
+                // one visible next step toward applying; everything else sits under "More"
+                const primary = j.triage === 'ignored' ? 'reset' : j.triage === 'new' ? 'save' : !j.tailorStatus ? 'tailor' : form ? 'form' : 'resume';
+                return (
+                  <Fragment key={j.id}>
+                    <tr>
+                      <td>
+                        <a href={j.url} target="_blank" rel="noopener noreferrer">{j.title}</a><br />
+                        <span className="muted">{j.company}{j.employmentType && ` · ${j.employmentType}`}{salary(j) && ` · ${salary(j)}`} · {j.source}</span>
+                        {j.matchingSkills && <><br /><small><b>Has:</b> {short(j.matchingSkills)} · <b>Missing:</b> {short(j.missingSkills)}</small></>}
+                        <br /><button type="button" className="link" aria-expanded={isOpen} onClick={() => toggle(j.id)}>{isOpen ? 'Hide details' : 'Details'}</button>
+                      </td>
+                      <td><MatchBadge job={j} /></td>
+                      <td>{j.location || '—'}{j.workMode !== 'unknown' && <> <span className="badge">{j.workMode}</span></>}</td>
+                      <td>{when(j.discoveredAt)}</td>
+                      <td>
+                        <div className="row mt-0 flex-nowrap justify-end">
+                          {j.triage !== 'new' && <span className={`badge ${j.triage === 'saved' ? 'ok' : ''}`}>{j.triage}</span>}
+                          {primary === 'save' && <button type="button" onClick={() => triage(j, 'saved')}>Save</button>}
+                          {primary === 'reset' && <button type="button" className="secondary" onClick={() => triage(j, 'new')}>Reset</button>}
+                          {primary === 'tailor' && <button type="button" onClick={() => tailor(j)}>Tailor resume</button>}
+                          {primary === 'form' && <a className="btn" href={`/jobs/${j.id}/form`}>Open form</a>}
+                          {primary === 'resume' && <a className="btn" href={`/jobs/${j.id}/resume`}>View {resume.toLowerCase()}</a>}
+                          <details className="menu">
+                            <summary aria-label={`More actions for ${j.title} at ${j.company}`}><Icon name="more" className="size-4" /></summary>
+                            <div>
+                              {primary !== 'save' && j.triage !== 'saved' && <button type="button" onClick={() => triage(j, 'saved')}>Save</button>}
+                              {j.triage !== 'ignored' && <button type="button" onClick={() => triage(j, 'ignored')}>Ignore</button>}
+                              {primary !== 'reset' && j.triage !== 'new' && <button type="button" onClick={() => triage(j, 'new')}>Reset</button>}
+                              {primary !== 'tailor' && !j.tailorStatus && <button type="button" onClick={() => tailor(j)}>Tailor resume</button>}
+                              {primary !== 'resume' && j.tailorStatus && <a href={`/jobs/${j.id}/resume`}>{resume}</a>}
+                              {primary !== 'form' && form && <a href={`/jobs/${j.id}/form`}>Form</a>}
+                            </div>
+                          </details>
+                        </div>
+                      </td>
+                    </tr>
+                    {isOpen && <tr className="detail"><td colSpan={5}><MatchDetails id={j.id} /></td></tr>}
+                  </Fragment>
+                );
+              })}
             </tbody>
           </table>
+          </div>
         )}
       </section>
   );
@@ -197,8 +237,8 @@ export default function JobsPage() {
 
       <section className="card" aria-labelledby="h-src">
         <h2 id="h-src">Sources</h2>
-        <p className="muted">Public Greenhouse, Lever and Ashby job boards, checked every 6 hours. Token is the company slug in the board URL (e.g. boards.greenhouse.io/<b>gitlab</b>, jobs.lever.co/<b>palantir</b>, jobs.ashbyhq.com/<b>livekit</b>).</p>
-        <p className="muted">Only jobs whose title contains one of your <a href="/profile">Profile → Preferences → titles</a> are imported from boards (none set = all). &ldquo;Discover from HN&rdquo; adds every board linked in the last 3 Hacker News &ldquo;Who is hiring?&rdquo; threads; it also runs on the 3rd of each month.</p>
+        <p className="lead">Public Greenhouse, Lever and Ashby job boards, checked every 6 hours. Token is the company slug in the board URL (e.g. boards.greenhouse.io/<b>gitlab</b>, jobs.lever.co/<b>palantir</b>, jobs.ashbyhq.com/<b>livekit</b>).</p>
+        <p className="lead">Only jobs whose title contains one of your <a href="/profile">Profile → Preferences → titles</a> are imported from boards (none set = all). &ldquo;Discover from HN&rdquo; adds every board linked in the last 3 Hacker News &ldquo;Who is hiring?&rdquo; threads; it also runs on the 3rd of each month.</p>
         <div className="grid">
           <div>
             <label htmlFor="kind">Board</label>
@@ -219,12 +259,13 @@ export default function JobsPage() {
           <p role="status" className={srcMsg?.ok ? 'muted' : 'error'}>{srcMsg?.text}</p>
         </div>
         {sources.length > 0 && (
+          <div className="table-wrap">
           <table>
             <thead><tr><th>Source</th><th>Last run</th><th>Status</th><th></th></tr></thead>
             <tbody>
               {sources.map((s) => (
                 <tr key={s.id}>
-                  <td>{s.kind}/{s.token}{s.origin === 'hn' && <> <span className="badge">from HN</span></>}</td>
+                  <td className="font-mono text-[13px]">{s.kind}/{s.token}{s.origin === 'hn' && <> <span className="badge">from HN</span></>}</td>
                   <td>{when(s.lastRunAt)}</td>
                   <td>
                     {s.lastStatus === 'ok' && <span className="badge ok">OK · {s.lastCount} jobs{s.lastKept !== null && ` · ${s.lastKept} match your titles`}</span>}
@@ -239,12 +280,13 @@ export default function JobsPage() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </section>
 
       <section className="card" aria-labelledby="h-imp">
         <h2 id="h-imp">Import a job</h2>
-        <p className="muted">Greenhouse/Lever links are fetched directly. For LinkedIn, Wellfound, Career Hound or any other site, paste the job description too — those sites are never fetched.</p>
+        <p className="lead">Greenhouse/Lever links are fetched directly. For LinkedIn, Wellfound, Career Hound or any other site, paste the job description too — those sites are never fetched.</p>
         <label htmlFor="url">Job URL</label>
         <input id="url" type="url" value={url} onChange={(e) => setUrl(e.target.value)} />
         <label htmlFor="text">Job description (pasted)</label>
@@ -269,23 +311,19 @@ function MatchBadge({ job: j }: { job: Pick<JobRecord, 'matchStatus' | 'matchSco
   return <span className="muted">—</span>;
 }
 
-/** Analysis is loaded on first open: the list endpoint omits it. */
+/** Shown in a full-width row under the job; loads the analysis when opened (the list endpoint omits it). */
 function MatchDetails({ id }: { id: string }) {
   const [d, setD] = useState<{ matchAnalysis: MatchAnalysis | null; description: string } | null>(null);
   const [err, setErr] = useState('');
   const a = d?.matchAnalysis;
-  const open = (e: React.SyntheticEvent<HTMLDetailsElement>) => {
-    if (!e.currentTarget.open || d) return;
-    api<{ matchAnalysis: MatchAnalysis | null; description: string }>(`/jobs/${id}`).then(setD, (x: Error) => setErr(x.message));
-  };
+  useEffect(() => void api<{ matchAnalysis: MatchAnalysis | null; description: string }>(`/jobs/${id}`).then(setD, (x: Error) => setErr(x.message)), [id]);
   return (
-    <details onToggle={open}>
-      <summary>Details</summary>
+    <div>
       {err && <p className="error">{err}</p>}
-      {!d && !err && <p className="muted">Loading…</p>}
+      {!d && !err && <div className="skeleton h-24" />}
       {a && (
         <>
-          <p>{a.summary}</p>
+          <p className="mt-0">{a.summary}</p>
           <ul>
             {(Object.keys(MATCH_CRITERIA) as MatchCriterion[]).map((k) => (
               <li key={k}><b>{MATCH_CRITERIA[k].label}</b> ({MATCH_CRITERIA[k].weight}%): {a.criteria[k].score} — {a.criteria[k].reason}</li>
@@ -298,6 +336,6 @@ function MatchDetails({ id }: { id: string }) {
         </>
       )}
       {d && <details><summary>Full description</summary><p className="desc">{d.description}</p></details>}
-    </details>
+    </div>
   );
 }

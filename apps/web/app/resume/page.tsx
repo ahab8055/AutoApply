@@ -59,7 +59,7 @@ export default function ResumePage() {
     <main className="wide">
       <Nav />
       <h1>Master resume</h1>
-      <p className="muted">Each upload becomes a new version. Originals are never modified. The newest version is your master resume.</p>
+      <p className="lead">Each upload becomes a new version. Originals are never modified. The newest version is your master resume.</p>
 
       <form className="card" onSubmit={upload}>
         <label htmlFor="file">Upload PDF or DOCX (max 5 MB)</label>
@@ -70,8 +70,11 @@ export default function ResumePage() {
 
       {master && (
         <section className="card" aria-labelledby="h-master">
-          <h2 id="h-master">Version {master.version}: {master.filename}</h2>
-          {master.status === 'pending' && <p className="muted">Extracting information…</p>}
+          <header>
+            <h2 id="h-master">Version {master.version}: {master.filename}</h2>
+            <span className={`badge ${master.status === 'done' ? 'ok' : 'warn'}`}>{master.status === 'done' ? 'extracted' : master.status}</span>
+          </header>
+          {master.status === 'pending' && <p className="muted" role="status">Extracting information…</p>}
           {master.status === 'failed' && (
             <>
               <p className="error">Extraction failed: {master.error}</p>
@@ -81,7 +84,7 @@ export default function ResumePage() {
           {x && (
             <>
               <p><strong>{x.personal.fullName || 'Name not found'}</strong> · {x.summary.title || 'No title'} · {x.summary.yearsExperience ?? '?'} yrs</p>
-              <p className="muted">
+              <p className="muted text-[13px]">
                 {x.experience.items.length} positions · {x.education.items.length} education · {x.skills.technical.length} technical skills ·{' '}
                 {x.certifications.items.length} certifications · {x.projects.items.length} projects
               </p>
@@ -94,7 +97,7 @@ export default function ResumePage() {
                 </ul>
               </details>
               <button type="button" onClick={applyToProfile} disabled={busy}>Use in profile</button>
-              <p className="muted">Fills only sections you have not verified. Verified sections are never overwritten.</p>
+              <p className="muted text-[13px]">Fills only sections you have not verified. Verified sections are never overwritten.</p>
             </>
           )}
         </section>
@@ -103,6 +106,7 @@ export default function ResumePage() {
       {versions.length > 0 && (
         <section className="card">
           <h2>All versions</h2>
+          <div className="table-wrap">
           <table>
             <thead><tr><th>Version</th><th>File</th><th>Uploaded</th><th>Extraction</th><th></th></tr></thead>
             <tbody>
@@ -111,12 +115,13 @@ export default function ResumePage() {
                   <td>{v.version}</td>
                   <td>{v.filename}</td>
                   <td>{new Date(v.createdAt).toLocaleString()}</td>
-                  <td>{v.status}</td>
+                  <td><span className={`badge ${v.status === 'done' ? 'ok' : v.status === 'failed' ? 'warn' : ''}`}>{v.status}</span></td>
                   <td><a href={`/api/resumes/${v.id}/file`}>Download</a></td>
                 </tr>
               ))}
             </tbody>
           </table>
+          </div>
         </section>
       )}
     </main>

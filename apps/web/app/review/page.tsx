@@ -28,14 +28,17 @@ export default function ReviewPage() {
     <main className="wide">
       <Nav />
       <h1>Review queue</h1>
-      <p className="muted">Questions an application can&rsquo;t answer safely on its own: missing, unverified, reworded or sensitive. Answers saved for reuse fill the same question next time, and questions worded differently that mean the same. Sensitive ones need your confirmation once.</p>
+      <p className="lead">Questions an application can&rsquo;t answer safely on its own: missing, unverified, reworded or sensitive. Answers saved for reuse fill the same question next time, and questions worded differently that mean the same. Sensitive ones need your confirmation once.</p>
       {err && <p className="error" role="alert">{err}</p>}
       {msg && <p role="status">{msg}</p>}
-      {rows?.length === 0 && <p>Nothing to review. Prepare an application from a job&rsquo;s Form page.</p>}
+      {!rows && !err && <div className="skeleton mt-4 h-64" />}
+      {rows?.length === 0 && <p className="empty">Nothing to review. Prepare an application from a job&rsquo;s Form page.</p>}
       {[...groups.entries()].map(([jobId, items]) => (
         <section key={jobId} className="card" aria-label={`${items[0].title} at ${items[0].company}`}>
-          <h2>{items[0].title} <span className="muted">— {items[0].company}</span></h2>
-          <p><a href={`/jobs/${jobId}/form`}>Form</a> · {items.length} open</p>
+          <header>
+            <h2>{items[0].title} <span className="muted font-normal">— {items[0].company}</span></h2>
+            <span className="row"><span className="badge warn">{items.length} open</span><a href={`/jobs/${jobId}/form`}>Form →</a></span>
+          </header>
           {items.map((r) => <Item key={r.item.id} row={r} onDone={(res) => done(r, res)} onError={setErr} />)}
         </section>
       ))}
@@ -63,7 +66,7 @@ function Item({ row, onDone, onError }: { row: QueueRow; onDone: (r: Result) => 
   return (
     <form className="review-item" onFocus={start} onSubmit={(e) => { e.preventDefault(); post('answer', { value, save }); }}>
       <label htmlFor={id}>{f.label}{f.required && <span aria-label="required"> *</span>}</label>
-      <p className="muted">{item.reason}{suggested && <> · Suggested: <b>{suggested}</b></>}</p>
+      <p className="muted mt-1 text-[13px]">{item.reason}{suggested && <> · Suggested: <b>{suggested}</b></>}</p>
       {f.type === 'select' ? (
         <select id={id} value={value as string} onChange={(e) => setValue(e.target.value)} required>
           <option value="">Choose…</option>
@@ -72,7 +75,7 @@ function Item({ row, onDone, onError }: { row: QueueRow; onDone: (r: Result) => 
       ) : f.type === 'multiselect' ? (
         <fieldset id={id}>
           {f.options.map((o) => (
-            <label key={o.value}>
+            <label key={o.value} className="check">
               <input type="checkbox" checked={(value as string[]).includes(o.value)} onChange={(e) => setValue(e.target.checked ? [...(value as string[]), o.value] : (value as string[]).filter((v) => v !== o.value))} /> {o.label}
             </label>
           ))}
@@ -83,7 +86,7 @@ function Item({ row, onDone, onError }: { row: QueueRow; onDone: (r: Result) => 
         <p className="error">This {f.type} field can&rsquo;t be answered here. {f.type === 'file' && 'Upload a resume, then prepare the application again.'}</p>
       )}
       {f.type !== 'multiselect' && f.type !== 'file' && f.type !== 'unknown' && (
-        <label><input type="checkbox" checked={save} onChange={(e) => setSave(e.target.checked)} /> Save for reuse (exact wording only)</label>
+        <label className="check"><input type="checkbox" checked={save} onChange={(e) => setSave(e.target.checked)} /> Save for reuse (exact wording only)</label>
       )}
       <div className="row">
         {['text', 'textarea', 'select', 'multiselect'].includes(f.type) && <button type="submit">Answer</button>}

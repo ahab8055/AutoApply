@@ -17,8 +17,8 @@ function FieldInput({ f, value, onChange, id }: { f: Field; value: unknown; onCh
       );
     case 'multi':
       return (
-        <fieldset style={{ border: 0, padding: 0, marginTop: 12 }}>
-          <legend style={{ fontWeight: 500 }}>{f.label}</legend>
+        <fieldset>
+          <legend>{f.label}</legend>
           <div className="row">
             {f.options.map(([v, l]) => {
               const arr = value as string[];
@@ -59,7 +59,7 @@ function Fields({ fields, obj, onChange, idPrefix }: { fields: Field[]; obj: Obj
   return (
     <div className="grid">
       {fields.map((f) => (
-        <div key={f.key} style={f.kind === 'textarea' || f.kind === 'list' || f.kind === 'multi' ? { gridColumn: '1 / -1' } : undefined}>
+        <div key={f.key} className={f.kind === 'textarea' || f.kind === 'list' || f.kind === 'multi' ? 'span-all' : undefined}>
           <FieldInput f={f} id={`${idPrefix}-${f.key}`} value={obj[f.key]} onChange={(v) => onChange({ ...obj, [f.key]: v })} />
         </div>
       ))}
@@ -92,14 +92,14 @@ export function SectionEditor({ spec, saved, onSaved }: { spec: SectionSpec; sav
 
   return (
     <section className="card" aria-labelledby={`h-${spec.key}`}>
-      <div className="row">
-        <h2 id={`h-${spec.key}`} style={{ margin: 0 }}>{spec.title}</h2>
+      <header>
+        <h2 id={`h-${spec.key}`}>{spec.title}</h2>
         {saved && (
           <span className={`badge ${saved.verified ? 'ok' : 'warn'}`}>
             {saved.verified ? 'Verified' : saved.source === 'resume' ? 'From resume, not verified' : 'Not verified'}
           </span>
         )}
-      </div>
+      </header>
 
       {spec.itemFields ? (
         <>
@@ -115,7 +115,7 @@ export function SectionEditor({ spec, saved, onSaved }: { spec: SectionSpec; sav
         <Fields fields={spec.fields!} obj={data} idPrefix={spec.key} onChange={setData} />
       )}
 
-      <label className="check" style={{ marginTop: 16 }}>
+      <label className="check mt-4">
         <input type="checkbox" checked={verified} onChange={(e) => setVerified(e.target.checked)} /> I confirm this section is accurate (verified)
       </label>
       <div className="row">

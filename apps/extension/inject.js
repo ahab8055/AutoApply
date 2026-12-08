@@ -28,21 +28,32 @@
     return p.supported ? 'Queued for auto-apply ✓' : 'Imported — this site can’t be auto-filled';
   }
 
+  // Inline styles only: the host page's CSS must not restyle the button and ours must not leak into the page.
+  // Colours match the web app's light tokens (ADR 0023); the result tone is always spelled out in the text too.
+  const BASE = 'margin-left:8px;padding:4px 12px;border-radius:999px;border:0;color:#fff;font:600 13px system-ui,sans-serif;white-space:nowrap;';
+  const TONE = { idle: '#1e40af', busy: '#475569', ok: '#15803d', warn: '#b45309', error: '#b91c1c' };
+  const paint = (btn, tone) => (btn.style.cssText = `${BASE}background:${TONE[tone]};cursor:${tone === 'busy' ? 'progress' : 'pointer'}`);
+  const tone = (r) => (r?.error ? 'error' : !r?.picked ? 'warn' : r.picked.application || r.picked.supported ? 'ok' : 'warn');
+
   async function onClick(e, btn, a) {
     e.preventDefault();
     e.stopPropagation();
     // extension reloaded since this page loaded → content script is orphaned
-    if (!globalThis.chrome?.runtime?.id) return void (btn.textContent = 'AutoApply was updated — refresh this page');
+    if (!globalThis.chrome?.runtime?.id) return void ((btn.textContent = 'AutoApply was updated — refresh this page'), paint(btn, 'warn'));
     btn.disabled = true;
     btn.textContent = 'Sending…';
+    paint(btn, 'busy');
     try {
       const { source, jobs } = globalThis.__aaJobs.scrape(location.href, document);
       const id = site === 'careerhound' ? a.closest('article')?.dataset.jobId : null;
       const li = site === 'yc' ? a.closest('li') : null;
       const job = site === 'yc' ? (jobs.find((j) => li?.querySelector(`a[href*="/jobs/${j.externalId}"]`)) ?? (jobs.length === 1 ? jobs[0] : null)) : jobs.find((j) => (id ? j.externalId === id : j.applyUrl));
-      btn.textContent = job ? message(await chrome.runtime.sendMessage({ type: 'import-job', source, job })) : 'Could not read this job';
+      const r = job ? await chrome.runtime.sendMessage({ type: 'import-job', source, job }) : null;
+      btn.textContent = job ? message(r) : 'Could not read this job';
+      paint(btn, job ? tone(r) : 'warn');
     } catch (err) {
       btn.textContent = `Error: ${err.message}`;
+      paint(btn, 'error');
     }
     btn.disabled = false;
   }
@@ -55,7 +66,7 @@
       btn.type = 'button';
       btn.textContent = 'AutoApply';
       btn.title = 'Import this job into AutoApply and apply automatically';
-      btn.style.cssText = 'margin-left:8px;padding:4px 12px;border-radius:999px;border:0;background:#4f46e5;color:#fff;font:600 13px system-ui;cursor:pointer;white-space:nowrap';
+      paint(btn, 'idle');
       btn.addEventListener('click', (e) => onClick(e, btn, a));
       a.insertAdjacentElement('afterend', btn);
     }

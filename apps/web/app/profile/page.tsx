@@ -17,14 +17,14 @@ export default function ProfilePage() {
     <main className="wide">
       <Nav />
       <h1>Profile</h1>
-      <p className="muted">Used for job matching and filling applications. Only verified sections count as confirmed facts.</p>
+      <p className="lead">Used for job matching and filling applications. Only verified sections count as confirmed facts.</p>
       {error && <p role="alert" className="error">{error}</p>}
       {profile
         ? SECTIONS.map((s) => (
             // key includes updatedAt so a resume "apply" elsewhere re-seeds the form
             <SectionEditor key={`${s.key}-${profile[s.key]?.updatedAt ?? 'new'}`} spec={s} saved={profile[s.key]} onSaved={load} />
           ))
-        : !error && <p className="muted">Loading…</p>}
+        : !error && <><p className="sr-only" role="status">Loading…</p><div className="skeleton mt-4 h-64" /><div className="skeleton mt-4 h-64" /></>}
     </main>
   );
 }
