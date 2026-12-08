@@ -27,17 +27,17 @@ export default function SettingsPage() {
       <section className="card" aria-labelledby="h-export">
         <h2 id="h-export">Export your data</h2>
         <p className="muted">One JSON file: profile, resumes (files included), saved answers, jobs, matches, tailored resumes, applications with timelines, notifications. Your password is never included.</p>
-        <a href="/api/account/export" download><button type="button">Download export</button></a>
+        <a href="/api/account/export" download className="btn">Download export</a>
       </section>
-      <section className="card" aria-labelledby="h-delete">
-        <h2 id="h-delete">Delete account</h2>
+      <section className="card border-error" aria-labelledby="h-delete">
+        <h2 id="h-delete" className="error">Delete account</h2>
         <p>Permanently deletes your account and <b>all</b> data and resume files. This cannot be undone. Download an export first. Backups in ~/AutoApply-backups are not touched.</p>
         <label htmlFor="d-pw">Password</label>
         <input id="d-pw" type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />
         <label htmlFor="d-confirm">Type DELETE to confirm</label>
         <input id="d-confirm" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
-        {err && <p className="error">{err}</p>}
-        <button type="button" onClick={del} disabled={busy || !pw || confirm !== 'DELETE'}>Delete everything</button>
+        {err && <p className="error" role="alert">{err}</p>}
+        <button type="button" className="danger" onClick={del} disabled={busy || !pw || confirm !== 'DELETE'}>Delete everything</button>
       </section>
     </main>
   );

@@ -1,23 +1,44 @@
 const $ = (id) => document.getElementById(id);
+// tone = left stripe colour in ui.css; the text always carries the meaning too
+const say = (text, tone = '') => {
+  $('status').textContent = text;
+  $('status').dataset.tone = tone;
+};
+const JOB_SITES = /(^|\.)(linkedin\.com|indeed\.com|careerhound\.io|ycombinator\.com|workatastartup\.com)$/;
 
 async function render() {
   const { enabled = true, token } = await chrome.storage.local.get(['enabled', 'token']);
   const { attempt } = await chrome.storage.local.get('attempt');
-  $('status').textContent = !token ? 'Not connected: open Settings and paste the token from AutoApply → Automation.' : attempt ? `Working: ${attempt.title} (${attempt.phase})` : enabled ? 'Waiting for submissions.' : 'Submissions off in this browser.';
-  $('toggle').textContent = enabled ? 'Stop taking submissions' : 'Take submissions';
+  if (!token) say('Not connected: open Settings and paste the token from AutoApply → Automation.', 'warn');
+  else if (attempt) say(`Working: ${attempt.title} (${attempt.phase})`, 'busy');
+  else if (enabled) say('Connected. Waiting for submissions.', 'ok');
+  else say('Submissions off in this browser.');
+  $('toggle').checked = enabled;
+  // "Send jobs" only reads supported job sites: say so up front instead of failing after the click
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  let onJobSite = false;
+  try {
+    onJobSite = JOB_SITES.test(new URL(tab?.url ?? '').hostname);
+  } catch {
+    // no readable URL (new tab, chrome:// page)
+  }
+  $('send').disabled = !token || !onJobSite;
+  $('send-hint').textContent = !token ? '' : onJobSite ? 'Imports every job listed on the current tab.' : 'Open LinkedIn, Indeed, CareerHound or YC jobs to send jobs.';
 }
 
-$('toggle').onclick = async () => {
-  const { enabled = true } = await chrome.storage.local.get('enabled');
-  await chrome.storage.local.set({ enabled: !enabled });
+$('toggle').onchange = async (e) => {
+  await chrome.storage.local.set({ enabled: e.target.checked });
   render();
 };
 $('opts').onclick = () => chrome.runtime.openOptionsPage();
 $('send').onclick = async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  $('status').textContent = 'Sending…';
+  say('Sending…', 'busy');
+  $('send').disabled = true;
   const r = await chrome.runtime.sendMessage({ type: 'send-jobs', tabId: tab.id });
-  $('status').textContent = r?.error ? `Error: ${r.error}` : `Sent: ${r.new} new, ${r.updated} updated, ${r.duplicates} duplicates, ${r.invalid} skipped.`;
+  $('send').disabled = false;
+  if (r?.error) say(`Error: ${r.error}`, 'error');
+  else say(`Sent: ${r.new} new, ${r.updated} updated, ${r.duplicates} duplicates, ${r.invalid} skipped.`, 'ok');
 };
 render();
 
@@ -62,7 +83,7 @@ chrome.storage.local.get('search').then(async ({ search }) => fillForm(search ??
 form.onsubmit = async (e) => {
   e.preventDefault();
   const s = readForm();
-  if (!s.sites.length) return void ($('status').textContent = 'Pick at least one site.');
+  if (!s.sites.length) return void say('Pick at least one site.', 'warn');
   await chrome.storage.local.set({ search: s });
   const urls = globalThis.__aaSearch.urls(s);
   // focusing a tab closes this popup (and this script): open all in background, focus the first last

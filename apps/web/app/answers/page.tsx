@@ -76,7 +76,7 @@ export default function AnswersPage() {
     <main className="wide">
       <Nav />
       <h1>Saved answers</h1>
-      <p className="muted">Reused on application forms, also for questions worded differently that mean the same (listed under &ldquo;Also used for&rdquo;; remove a wrong match with ×). Sensitive answers (work authorization, visa, legal, demographic) are used once verified.</p>
+      <p className="lead">Reused on application forms, also for questions worded differently that mean the same (listed under &ldquo;Also used for&rdquo;; remove a wrong match with ×). Sensitive answers (work authorization, visa, legal, demographic) are used once verified.</p>
 
       <section className="card" aria-labelledby="h-form">
         <h2 id="h-form">{draft.id ? 'Edit answer' : 'Add answer'}</h2>
@@ -113,10 +113,10 @@ export default function AnswersPage() {
         ) : (
           <input id="val" type={draft.type === 'number' ? 'number' : draft.type === 'date' ? 'date' : 'text'} value={draft.value} onChange={(e) => set({ value: e.target.value })} />
         )}
-        <label className="check" style={{ marginTop: 12 }}>
+        <label className="check mt-3">
           <input type="checkbox" checked={draft.verified} onChange={(e) => set({ verified: e.target.checked })} /> Verified (I confirm this answer is accurate)
         </label>
-        <label className="check" style={{ marginTop: 8 }}>
+        <label className="check mt-2">
           <input type="checkbox" checked={draft.sensitive || forcedSensitive} disabled={forcedSensitive} onChange={(e) => set({ sensitive: e.target.checked })} /> Sensitive
           {forcedSensitive && <span className="muted">(always sensitive for this question type)</span>}
         </label>
@@ -129,7 +129,8 @@ export default function AnswersPage() {
 
       <section className="card">
         <h2>Your answers</h2>
-        {answers.length === 0 ? <p className="muted">None yet.</p> : (
+        {answers.length === 0 ? <p className="empty">None yet. Answers you save in Review show up here.</p> : (
+          <div className="table-wrap">
           <table>
             <thead><tr><th>Question</th><th>Answer</th><th>Status</th><th></th></tr></thead>
             <tbody>
@@ -138,11 +139,11 @@ export default function AnswersPage() {
                   <td>
                     {a.question}<br /><span className="muted">{QUESTION_KEYS[a.questionKey].label}</span>
                     {a.aliases.length > 0 && (
-                      <div className="muted">
+                      <div className="muted mt-1 text-[13px]">
                         Also used for:
                         <ul>
-                          {a.aliases.map((x) => (
-                            <li key={x}>
+                          {a.aliases.map((x, i) => (
+                            <li key={`${i}-${x}`}>
                               {x}{' '}
                               <button type="button" className="secondary" aria-label={`Stop using this answer for "${x}"`} onClick={() => forget(a, x)}>×</button>
                             </li>
@@ -164,6 +165,7 @@ export default function AnswersPage() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </section>
     </main>

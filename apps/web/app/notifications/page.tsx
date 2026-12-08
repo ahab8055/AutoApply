@@ -23,8 +23,10 @@ export default function NotificationsPage() {
       <Nav />
       <h1>Notifications</h1>
       {err && <p className="error">{err}</p>}
-      {list && !list.length && <p className="muted">Nothing yet.</p>}
-      <NotificationList items={list ?? []} />
+      <section className="card" aria-label="All notifications">
+        {!list && !err && <div className="skeleton h-48" />}
+        {list && (list.length ? <NotificationList items={list} /> : <p className="empty">Nothing yet.</p>)}
+      </section>
     </main>
   );
 }

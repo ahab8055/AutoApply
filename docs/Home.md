@@ -1,12 +1,13 @@
 ---
 type: moc
-updated: 2026-12-04
+updated: 2026-12-08
 ---
 # AutoApply — Home
 
 Claude reads this first every session. Keep it short and current.
 
 ## Current state
+- 2026-12-08: dashboard redesigned on branch `feat/dashboard-redesign` (uncommitted): sidebar shell, light/dark toggle, Fira fonts, home built around a "Needs you" strip, sidebar Pause, plain status labels, all other pages and the extension popup/settings/inline button restyled ([[decisions/0023-dashboard-redesign]], [[sessions/2026-12-08-dashboard-redesign]]). Checked in Chrome with real data at 1440/800/500px; Docker web image not rebuilt yet.
 - 2026-12-04: `apps/worker` removed (only answered the Phase 0 ping); submissions = extension, other queues = API ([[decisions/0022-remove-worker]]).
 - 2026-12-04: open-sourced (MIT) at github.com/ahab8055/AutoApply with CI, CONTRIBUTING, SECURITY ([[decisions/0021-open-source-mit]], [[sessions/2026-12-04-open-source]]).
 - 2026-12-01: YC jobs (ycombinator.com/jobs + workatastartup.com) added as 4th extension site: scrape, inline button, Search ([[decisions/0020-yc-jobs]], [[sessions/2026-12-01-yc-jobs]]).
@@ -47,6 +48,10 @@ See [[knowledge/Invariants]]. Short form: max 15 successful applications/day, ne
 - Email confirmation check (PRD "confirmation page/email") not built.
 
 - Run history reads pg-boss internal `pgboss.job` → recheck on pg-boss upgrade.
+
+- Extension redesign not yet loaded in Chrome: reload unpacked `apps/extension` and try popup + inline button once.
+- Redesign unchecked: sidebar Pause click, jobs row actions, strip all-clear/offline states, resume print preview, small widths.
+- Activity "recent" text still shows raw state names (`needs_user:`); comes from the API.
 
 ## Map
 | Area | Note |

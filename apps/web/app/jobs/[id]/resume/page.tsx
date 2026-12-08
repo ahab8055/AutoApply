@@ -30,10 +30,11 @@ export default function TailoredResumePage() {
     <main className="wide">
       <div className="no-print">
         <Nav />
-        <h1>Tailored resume</h1>
-        <p className="muted">Built only from your profile: employers, titles, dates and education are copied as-is; the AI only picks and rephrases. Every version passes a fabrication check before it is saved.</p>
+        <p className="mt-6 mb-0 text-[13px]"><a href="/jobs">← Jobs</a></p>
+        <h1 className="mt-2">Tailored resume</h1>
+        <p className="lead">Built only from your profile: employers, titles, dates and education are copied as-is; the AI only picks and rephrases. Every version passes a fabrication check before it is saved.</p>
         {err && <p className="error">{err}</p>}
-        {t?.status === 'pending' && <p role="status">Generating… (one LLM call, usually under a minute)</p>}
+        {t?.status === 'pending' && <p role="status" className="callout py-3">Generating… (one LLM call, usually under a minute)</p>}
         {t?.status === 'failed' && (
           <div role="alert">
             <p className="error">{t.error}</p>
@@ -43,9 +44,8 @@ export default function TailoredResumePage() {
         )}
         <div className="row">
           {t?.content && <button type="button" onClick={() => window.print()}>Print / Save as PDF</button>}
-          {t?.content && <a href={`/api/jobs/${id}/tailored.docx`}>Download DOCX</a>}
+          {t?.content && <a className="btn secondary" href={`/api/jobs/${id}/tailored.docx`}>Download DOCX</a>}
           <button type="button" className="secondary" disabled={t?.status === 'pending'} onClick={regenerate}>Regenerate</button>
-          <a href="/jobs">← Jobs</a>
         </div>
       </div>
       {t?.content && <Resume r={t.content} />}

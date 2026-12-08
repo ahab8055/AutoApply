@@ -1,0 +1,61 @@
+/* Shared by popup.html and options.html. Same tokens as apps/web/app/globals.css (ADR 0023); follows the OS light/dark setting.
+   System font on purpose: the web app's Fira fonts are not bundled into the extension. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f8fafc, #0b0d12); --fg: light-dark(#0f172a, #e5e7eb); --muted: light-dark(#475569, #94a3b8);
+  --card: light-dark(#fff, #141821); --line: light-dark(#e2e8f0, #262c38); --hover: light-dark(#f1f5f9, #1b2130);
+  --accent: light-dark(#1e40af, #60a5fa); --accent-hover: light-dark(#1e3a8a, #93c5fd); --accent-soft: light-dark(#dbeafe, #1e3a5f);
+  --on-accent: light-dark(#fff, #0b0d12); --error: light-dark(#b91c1c, #f87171);
+  --ok: light-dark(#15803d, #4ade80); --ok-soft: light-dark(#dcfce7, #14321f);
+  --warn: light-dark(#b45309, #fbbf24); --warn-soft: light-dark(#fef3c7, #3a2a0c);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 13px/1.5 system-ui, sans-serif; }
+body.popup { width: 340px; padding: 12px; }
+body.page { max-width: 520px; margin: 0 auto; padding: 32px 20px; font-size: 14px; }
+h1 { margin: 0 0 4px; font-size: 20px; letter-spacing: -0.01em; }
+p { margin: 8px 0; }
+.muted, .hint { color: var(--muted); }
+.hint { margin: 4px 0 0; font-size: 12px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.brand { font-size: 15px; letter-spacing: -0.01em; }
+.card { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+
+button { min-height: 36px; padding: 8px 14px; border: 1px solid transparent; border-radius: 6px; background: var(--accent); color: var(--on-accent); font: 500 13px system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s; }
+button:hover:enabled { background: var(--accent-hover); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.secondary, button.icon { border-color: var(--line); background: var(--card); color: var(--fg); }
+button.secondary:hover:enabled, button.icon:hover:enabled { background: var(--hover); }
+button.icon { display: grid; place-items: center; width: 32px; min-height: 32px; padding: 0; }
+button.block { width: 100%; margin-top: 10px; }
+
+label { display: block; margin: 10px 0 3px; font-size: 12px; font-weight: 500; }
+input[type='text'], input[type='password'], input[type='url'], select { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); font: inherit; }
+input:focus, select:focus { border-color: var(--accent); outline: 3px solid var(--accent-soft); outline-offset: 0; }
+
+/* Status line: left stripe shows the tone (never colour alone: the text says it too) */
+.status { margin: 0; padding: 9px 12px; border: 1px solid var(--line); border-left: 4px solid var(--muted); border-radius: 8px; background: var(--card); }
+.status[data-tone='ok'] { border-left-color: var(--ok); }
+.status[data-tone='warn'] { border-left-color: var(--warn); }
+.status[data-tone='busy'] { border-left-color: var(--accent); }
+.status[data-tone='error'] { border-left-color: var(--error); color: var(--error); }
+.status:empty { display: none; }
+body.page .status { margin-top: 12px; }
+
+.switch { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 13px; cursor: pointer; }
+.switch input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+
+details { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+summary { font-weight: 600; cursor: pointer; }
+fieldset { margin: 10px 0 0; padding: 0; border: 0; }
+legend { margin-bottom: 4px; padding: 0; font-size: 12px; font-weight: 500; }
+/* Checkbox groups as chips: the box stays focusable but hidden, the label carries the state */
+fieldset label { position: relative; display: inline-block; margin: 0 4px 4px 0; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-weight: 400; cursor: pointer; transition: background-color 0.2s; }
+fieldset label:hover { background: var(--hover); }
+fieldset label:has(:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+fieldset label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+fieldset input { position: absolute; opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

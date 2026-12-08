@@ -1,16 +1,20 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8" />
-<style>
-  body { font: 14px system-ui, sans-serif; max-width: 480px; margin: 24px; }
-  label { display: block; margin: 12px 0 4px; }
-  input { width: 100%; padding: 6px; box-sizing: border-box; }
-  button { margin-top: 12px; padding: 6px 14px; }
-</style>
+<title>AutoApply extension settings</title>
+<link rel="stylesheet" href="ui.css" />
+<body class="page">
 <h1>AutoApply extension</h1>
-<label for="api">API URL</label>
-<input id="api" placeholder="http://localhost:4561/api" />
-<label for="token">Extension token (AutoApply → Automation → Connect extension)</label>
-<input id="token" type="password" autocomplete="off" />
-<button id="save">Save</button>
-<p id="msg" role="status"></p>
+<p class="muted">Connects this browser to your AutoApply server so it can fill and submit the applications you reviewed.</p>
+<div class="card">
+  <label for="api">API URL</label>
+  <input id="api" type="url" placeholder="http://localhost:4561/api" />
+  <label for="token">Extension token</label>
+  <input id="token" type="password" autocomplete="off" />
+  <p class="hint">Get it in AutoApply → Automation → Connect extension. It expires after 90 days; treat it like a password.</p>
+  <button id="save" class="block" type="button">Save and test connection</button>
+</div>
+<p id="msg" class="status" role="status"></p>
 <script src="options.js"></script>
+</body>
+</html>
