@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { nextTick } from './activity.controller';
+import { nextTick, recentEventText } from './activity.controller';
+
+test('recent activity preserves raw text and marks only status details', () => {
+  const job = { title: 'Engineer: UI', company: '🌱 @ Labs: ready' };
+  const prefix = 'Engineer: UI @ 🌱 @ Labs: ready: ';
+  const detail = 'needs_user: File: missing';
+  assert.deepEqual(recentEventText({ ...job, kind: 'status', detail }), {
+    text: prefix + detail, statusDetailStart: prefix.length,
+  });
+  assert.deepEqual(recentEventText({ ...job, kind: 'note', detail }), { text: prefix + detail });
+});
 
 test('next cron tick for */N minutes', () => {
   const at = (iso: string) => new Date(iso);

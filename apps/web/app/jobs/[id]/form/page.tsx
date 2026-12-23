@@ -5,7 +5,7 @@ import { useParams } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../../../api';
 import { Nav } from '../../../nav';
-import { statusLabel, statusTone } from '../../../status';
+import { statusLabel, statusTone, timelineText } from '../../../status';
 
 type Prepared = { application: Application; items: ReviewItem[] };
 type Attempt = { id: string; status: string; detail: string | null; confirmation: string | null; createdAt: string };
@@ -117,7 +117,7 @@ export default function FormPage() {
           {events.length > 0 && (
             <>
               <h3>Timeline</h3>
-              <ul className="timeline">{events.map((e) => <li key={e.id}>{e.detail}<span className="stamp">{new Date(e.at).toLocaleString()}</span></li>)}</ul>
+              <ul className="timeline">{events.map((e) => <li key={e.id}>{timelineText(e)}<span className="stamp">{new Date(e.at).toLocaleString()}</span></li>)}</ul>
             </>
           )}
         </section>

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { api } from './api';
 import { Icon } from './icons';
+import { recentText } from './status';
 
 const POLL_MS = 5000;
 const EXT_STALE_MS = 90_000; // extension polls every 30 s
@@ -92,7 +93,7 @@ export function ActivityPanel({ live, recent = Infinity }: { live: ReturnType<ty
         <ul className="timeline">
           {a.recent.slice(0, recent).map((r, i) => (
             <li key={i}>
-              <Link href={`/jobs/${r.jobId}/form`}>{r.text}</Link>
+              <Link href={`/jobs/${r.jobId}/form`}>{recentText(r)}</Link>
               <span className="stamp">{ago(r.at, now)}</span>
             </li>
           ))}

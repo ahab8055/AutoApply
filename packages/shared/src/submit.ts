@@ -77,5 +77,6 @@ export type Activity = {
   waiting: { ready: number; review: number; needsYou: number };
   pipeline: { lastRunAt: string | null; lastResult: string | null; nextRunAt: string };
   nextSubmitAt: string;
-  recent: { at: string; text: string; jobId: string }[];
+  /** statusDetailStart is the UTF-16 index of a status event's detail in text, when present. */
+  recent: { at: string; text: string; jobId: string; statusDetailStart?: number }[];
 };

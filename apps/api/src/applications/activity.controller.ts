@@ -16,6 +16,13 @@ export const nextTick = (everyMin: number, now = new Date()) => {
   return d.toISOString();
 };
 
+// Keep the original text for existing clients. Job names can contain ": " too.
+export function recentEventText(e: { title: string; company: string; kind: string; detail: string }) {
+  const prefix = `${e.title} @ ${e.company}: `;
+  const text = prefix + e.detail;
+  return e.kind === 'status' ? { text, statusDetailStart: prefix.length } : { text };
+}
+
 /** Live "what is happening" for the dashboard (polled every few seconds). Read-only. */
 @Controller('activity')
 export class ActivityController {
@@ -36,7 +43,7 @@ export class ActivityController {
       this.db.select({ matching: count() }).from(jobMatches).where(and(eq(jobMatches.userId, u), eq(jobMatches.status, 'pending'))),
       this.db.select({ status: applications.status, n: count() }).from(applications).where(and(eq(applications.userId, u), inArray(applications.status, ['ready', 'needs_review', 'needs_user']))).groupBy(applications.status),
       this.db
-        .select({ at: applicationEvents.at, detail: applicationEvents.detail, title: jobs.title, company: jobs.company, jobId: jobs.id })
+        .select({ at: applicationEvents.at, kind: applicationEvents.kind, detail: applicationEvents.detail, title: jobs.title, company: jobs.company, jobId: jobs.id })
         .from(applicationEvents)
         .innerJoin(applications, eq(applications.id, applicationEvents.applicationId))
         .innerJoin(jobs, eq(jobs.id, applications.jobId))
@@ -47,7 +54,7 @@ export class ActivityController {
     const n = (s: string) => counts.find((c) => c.status === s)?.n ?? 0;
     const seen = this.submits.extensionSeen.get(u);
     const recent = [
-      ...events.map((e) => ({ at: e.at.toISOString(), text: `${e.title} @ ${e.company}: ${e.detail}`, jobId: e.jobId })),
+      ...events.map((e) => ({ at: e.at.toISOString(), ...recentEventText(e), jobId: e.jobId })),
       ...this.pipeline.log10.map((e) => ({ at: e.at.toISOString(), text: e.text, jobId: e.jobId })),
     ]
       .sort((a, b) => b.at.localeCompare(a.at))
