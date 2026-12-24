@@ -10,8 +10,9 @@ const TRACKING = /^(utm_.*|gclid|fbclid|msclkid|gh_src|lever-source.*|referrer|s
  * Unknown params are kept: a stray one only adds a row (dedupeKey links it), a dropped job id overwrites another job.
  */
 export function manualExternalId(u: URL): string {
-  const params = [...u.searchParams].map(([k, v]) => [k.toLowerCase(), v]).filter(([k, v]) => v && !TRACKING.test(k));
-  const ids = params.filter(([k]) => JOB_ID.includes(k));
+  // a param with no value can be the job id itself (?12345): keep it, case included
+  const params = [...u.searchParams].map(([k, v]) => [v ? k.toLowerCase() : k, v]).filter(([k]) => !TRACKING.test(k));
+  const ids = params.filter(([k, v]) => v && JOB_ID.includes(k));
   // LinkedIn names the job in currentJobId or the path, never in another param
   const onlyIds = ids.length > 0 || /(^|\.)linkedin\.com$/.test(u.hostname);
   const query = new URLSearchParams(onlyIds ? ids : params);

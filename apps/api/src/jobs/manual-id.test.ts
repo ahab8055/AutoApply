@@ -11,6 +11,8 @@ test('jobs that differ only by a job id in the query are different jobs', () => 
     ['https://www.linkedin.com/jobs/search/?currentJobId=1&keywords=node', 'https://www.linkedin.com/jobs/search/?currentJobId=2&keywords=node'],
     ['https://example.com/careers?posting=1', 'https://example.com/careers?posting=2'], // site we know nothing about
     ['https://example.com/job?ref=A1', 'https://example.com/job?ref=A2'], // job reference, not a referrer
+    ['https://example.com/job?12345', 'https://example.com/job?67890'], // bare id, no value
+    ['https://example.com/job?AbC', 'https://example.com/job?abc'],
   ]) assert.notEqual(id(a), id(b), a);
 });
 
@@ -24,6 +26,6 @@ test('the same job with other tracking or search params is one job', () => {
   ]) assert.equal(id(a), id(b), b);
 });
 
-test('URLs without a job id in the query keep the id already stored for them', () => {
+test('URLs with only tracking params keep the id already stored for them', () => {
   assert.equal(id('https://example.com/jobs/1?utm_source=a'), createHash('sha256').update('example.com/jobs/1').digest('hex'));
 });
