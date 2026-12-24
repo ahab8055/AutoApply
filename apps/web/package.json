@@ -6,7 +6,8 @@
     "dev": "next dev -p 4560",
     "build": "next build",
     "start": "next start -p 4560",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/status.test.mjs"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
