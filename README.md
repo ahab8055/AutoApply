@@ -24,7 +24,7 @@ cp .env.example .env          # set POSTGRES_PASSWORD and the same password in D
 pnpm install
 pnpm db:up                    # Postgres in Docker on :5433 (no Docker: see SETUP.md)
 pnpm user:create you@example.com   # prompts for password (min 12 chars)
-pnpm dev                      # api :3001, web :3000
+pnpm dev                      # api :4561, web :4560
 ```
 Open http://localhost:4560, sign in, then follow [SETUP.md](SETUP.md) from step 8 (resume, profile, sources, extension).
 
