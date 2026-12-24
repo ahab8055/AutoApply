@@ -40,7 +40,7 @@ apps/extension (Chrome MV3, user's browser) ──HTTP /api/extension/*──> a
 - `jobs`: normalized fields (`packages/shared/src/jobs.ts`), unique `(user, source, external_id)` → re-runs update, never duplicate. Original `url` kept.
 - `jobs.triage` new|saved|ignored, set by `PATCH /jobs/:id`; discovery upserts never overwrite it.
 - Cross-source dedupe: `dedupe_key` = normalized company|title|location; a new job matching an existing key gets `duplicate_of_id`, hidden from `GET /jobs`.
-- Adapters: `apps/api/src/jobs/adapters/` (`SourceAdapter`: `fetchJobs`, `matchUrl`, `fetchOne`). Manual non-board URLs: pasted text → `llm/extract-job.ts`.
+- Adapters: `apps/api/src/jobs/adapters/` (`SourceAdapter`: `fetchJobs`, `matchUrl`, `fetchOne`). Manual non-board URLs: pasted text → `llm/extract-job.ts`. Identity = host + path + non-tracking query params (`jobs/manual-id.ts`).
 
 ## Matching
 - `job_matches`: one row per non-duplicate job: `status` pending|done|failed, `score`, `classification`, `analysis` (per-criterion score + reason, matching/missing skills), `input_hash`, `model`.
