@@ -1,7 +1,6 @@
 import { BadRequestException, Inject, Injectable, Logger, NotFoundException, OnModuleInit } from '@nestjs/common';
 import { jobSchema, QUEUES, type JobOrigin, type JobTriage, type JobSourceInput, type JobsDiscoverPayload, type JobsHnDiscoverPayload, type SectionData, type ManualImportInput, manualImportSchema, extensionJobsSchema } from '@autoapply/shared';
 import { and, desc, eq, getTableColumns, isNull, sql } from 'drizzle-orm';
-import { createHash } from 'node:crypto';
 import { PgBoss } from 'pg-boss';
 import { DB, type Db } from '../db/db';
 import { applications, jobMatches, jobs, jobSources, tailoredResumes, users } from '../db/schema';
@@ -15,6 +14,7 @@ import { ADAPTERS, type RawJob } from './adapters';
 import { workModeFrom } from './adapters/types';
 import { dedupeKey } from './dedupe';
 import { hnBoardTokens } from './hn';
+import { manualExternalId } from './manual-id';
 import { titleFilter } from './title-filter';
 
 const { description: _d, ...jobColumns } = getTableColumns(jobs);
@@ -143,9 +143,7 @@ export class JobsService implements OnModuleInit {
     const extracted = await extractJob(text).catch((e: Error) => {
       throw new BadRequestException(`Job extraction failed: ${e.message}`);
     });
-    // shortcut: identity = host+path; query-string job ids (e.g. ?currentJobId=) aren't recognized
-    const externalId = createHash('sha256').update(`${u.host.toLowerCase()}${u.pathname.replace(/\/+$/, '')}`).digest('hex');
-    const raw: RawJob = { ...extracted, applyUrl: extracted.applyUrl || url, externalId, url };
+    const raw: RawJob = { ...extracted, applyUrl: extracted.applyUrl || url, externalId: manualExternalId(u), url };
     return this.importedResult(userId, await this.upsertJobs(userId, 'manual', [raw]));
   }
 
