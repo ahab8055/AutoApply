@@ -35,5 +35,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @autoapply/shared build
       - run: pnpm typecheck
+      # some errors appear only in the production build, e.g. filenames Next reserves
+      - run: pnpm build
       # extension tests use the runner's preinstalled Chrome
       - run: pnpm test
